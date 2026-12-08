@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltBhopal // India's Futuristic EV Charging Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Futuristic Grid Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button class="brand" data-nav="home" aria-label="VoltBhopal Home">
+        <span class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VOLT<span class="accent">BHOPAL</span></span>
+          <span class="brand-tag">INDIA EV GRID • MP-04</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" id="main-nav" aria-label="Main Navigation">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="stations">Map &amp; Book</button>
+        <button class="nav-btn" data-nav="leaderboard">Leaderboard</button>
+        <button class="nav-btn" data-nav="snake">Charge &amp; Play</button>
+        <button class="nav-btn" data-nav="chatbot">EV AI Chat</button>
+        <button class="nav-btn nav-admin" data-nav="admin">Admin Panel</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="nav-bookings-btn" title="My Reservations">
+          <span class="dot-live"></span>
+          <span>My Bookings</span>
+          <span class="badge-count" id="my-bookings-count">0</span>
+        </button>
+        <div id="auth-nav-slot">
+          <button class="btn btn-primary btn-sm" id="open-auth-btn">Sign In</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 0. STARTING PAGE (AUTH + ABOUT WEBAPP + ADMIN OPTION) ==================== -->
+    <section id="view-landing-auth" class="view active">
+      <div class="start-gate-grid">
+        <!-- Left: Concise Webapp Info & Highlights -->
+        <div class="start-info-col">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            INDIA &amp; BHOPAL SMART EV CHARGING PLATFORM • MP-04
+          </div>
+          <h1 class="hero-title">
+            Welcome to <span class="gradient-text">VoltBhopal</span> Smart EV Grid
+          </h1>
+          <p class="hero-subtitle">
+            Bhopal's all-in-one futuristic EV charging platform. Sign in to unlock the live Bhopal station map,
+            Near-Me GPS finder, advance slot reservations, Indian UPI payment gateway, top-driver leaderboard,
+            in-charge Snake arcade, and India-specific EV AI assistant.
+          </p>
+
+          <div class="start-highlights">
+            <div class="start-chip-card">
+              <span class="start-chip-icon">🗺️</span>
+              <div>
+                <strong>20+ Bhopal Hubs</strong>
+                <div class="text-xs text-muted">MP Nagar, DB Mall, Kolar, Arera, Airport &amp; BHEL</div>
+              </div>
+            </div>
+            <div class="start-chip-card">
+              <span class="start-chip-icon">⚡</span>
+              <div>
+                <strong>Live Status &amp; Advance Slots</strong>
+                <div class="text-xs text-muted">Real-time guns, 1-tap Google Maps &amp; issue reporting</div>
+              </div>
+            </div>
+            <div class="start-chip-card">
+              <span class="start-chip-icon">💳</span>
+              <div>
+                <strong>VoltPay India + Leaderboard</strong>
+                <div class="text-xs text-muted">UPI QR/ID, 5% GST billing, Eco-Points &amp; rankings</div>
+              </div>
+            </div>
+            <div class="start-chip-card">
+              <span class="start-chip-icon">🤖</span>
+              <div>
+                <strong>EV AI Chat &amp; Cyber-Snake</strong>
+                <div class="text-xs text-muted">MP EV policy help + arcade game while charging</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-tech-strip">
+            <span class="mono text-xs text-cyan">TECH STACK:</span>
+            <span class="tech-tag">HTML5 / CSS3</span>
+            <span class="tech-tag">ES6+ Modular JS</span>
+            <span class="tech-tag">Leaflet.js + Haversine GPS</span>
+            <span class="tech-tag">HTML5 Canvas</span>
+            <span class="tech-tag">VoltPay UPI Sim</span>
+          </div>
+        </div>
+
+        <!-- Right: Authentication + Direct Admin Panel Option -->
+        <div class="start-auth-col">
+          <div class="glass-card start-auth-card">
+            <div class="start-auth-head">
+              <span class="mono text-xs text-cyan">DRIVER &amp; GRID ACCESS</span>
+              <h2 id="gate-auth-title">Sign In to Unlock Platform</h2>
+            </div>
+
+            <div class="auth-tabs" id="gate-auth-tabs">
+              <button type="button" class="auth-tab active" data-gate-mode="login">Login</button>
+              <button type="button" class="auth-tab" data-gate-mode="signup">Create Account</button>
+            </div>
+
+            <form id="gate-auth-form" class="modal-form">
+              <div class="form-group gate-signup-only hidden">
+                <label for="gate-name">Full Name</label>
+                <input type="text" id="gate-name" placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="form-group">
+                <label for="gate-email">Email or Mobile</label>
+                <input type="text" id="gate-email" required placeholder="driver@bhopal.ev" />
+              </div>
+              <div class="form-group">
+                <label for="gate-password">Password</label>
+                <input type="password" id="gate-password" required placeholder="••••••••" />
+              </div>
+              <div class="form-row gate-signup-only hidden">
+                <div class="form-group">
+                  <label for="gate-vehicle">Your EV Model</label>
+                  <select id="gate-vehicle">
+                    <option value="Tata Nexon.ev LR">Tata Nexon.ev LR</option>
+                    <option value="Tata Tiago.ev">Tata Tiago.ev</option>
+                    <option value="Tata Punch.ev">Tata Punch.ev</option>
+                    <option value="MG ZS EV">MG ZS EV</option>
+                    <option value="MG Windsor EV">MG Windsor EV</option>
+                    <option value="Mahindra BE 6">Mahindra BE 6</option>
+                    <option value="Ather 450X">Ather 450X (2W)</option>
+                    <option value="Ola S1 Pro">Ola S1 Pro (2W)</option>
+                    <option value="BYD Atto 3">BYD Atto 3</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="gate-zone">Bhopal Home Zone</label>
+                  <input type="text" id="gate-zone" placeholder="e.g. Arera Colony" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-full" id="gate-submit-btn">Sign In &amp; Enter App →</button>
+            </form>
+
+            <div class="start-demo-row">
+              <button type="button" class="btn btn-neon btn-sm w-full" id="start-demo-driver-btn">
+                ⚡ Quick Demo EV Driver Login
+              </button>
+            </div>
+
+            <!-- Dedicated Admin Panel Option on Starting Page -->
+            <div class="start-admin-box">
+              <div class="start-admin-info">
+                <span class="mono text-xs" style="color:#c4b5fd;">GRID OPERATIONS</span>
+                <strong>Admin Panel Access</strong>
+                <span class="text-xs text-muted">Manage Bhopal chargers, live status, revenue &amp; issue tickets.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="start-admin-panel-btn" style="border-color:rgba(139,92,246,0.55);color:#ddd6fe;">
+                🛡️ Open Admin Panel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. OPENING PAGE (HERO + FEATURES + TECH STACK) ==================== -->
+    <section id="view-home" class="view">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            LIVE TELEMETRY • BHOPAL SMART EV CORRIDOR, INDIA
+          </div>
+          <h1 class="hero-title">
+            Power Your Drive Across <span class="gradient-text">Bhopal &amp; India</span> at Hyper-Speed
+          </h1>
+          <p class="hero-subtitle">
+            Discover real-time charger availability across MP Nagar, DB Mall, Kolar Road, Arera Colony,
+            Rani Kamalapati, Hoshangabad Road, BHEL &amp; Raja Bhoj Airport. Reserve slots in advance,
+            pay seamlessly via UPI, navigate in one click, and play while you charge.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-nav="stations">
+              <span>Explore Live Bhopal Map</span>
+              <span class="arrow">→</span>
+            </button>
+            <button class="btn btn-neon btn-lg" id="hero-near-me-btn">
+              <span>📍 Find Chargers Near Me</span>
+            </button>
+            <button class="btn btn-glass btn-lg" data-nav="chatbot">
+              <span>🤖 Ask India EV AI</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics" id="hero-live-metrics">
+            <div class="metric-card">
+              <span class="metric-val" id="stat-total-stations">20</span>
+              <span class="metric-label">Bhopal Stations</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val text-emerald" id="stat-available-now">--</span>
+              <span class="metric-label">Live Open Hubs</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val text-cyan" id="stat-total-connectors">--</span>
+              <span class="metric-label">Fast &amp; AC Guns</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val text-amber" id="stat-co2-saved">14.8t</span>
+              <span class="metric-label">CO₂ Saved in MP-04</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="holo-panel">
+            <div class="holo-header">
+              <span class="mono text-xs text-cyan">GRID://BHOPAL-CENTRAL-NODE</span>
+              <span class="status-pill status-available">● 99.4% UPTIME</span>
+            </div>
+            <div class="ev-charger-graphic">
+              <div class="energy-ring ring-1"></div>
+              <div class="energy-ring ring-2"></div>
+              <div class="charger-core">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <div class="core-kw">120 kW</div>
+                <div class="core-sub">CCS2 HYPER-DC</div>
+              </div>
+            </div>
+            <div class="holo-feed" id="hero-live-feed">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <section class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">NEXT-GEN INFRASTRUCTURE</span>
+          <h2>Everything Built for Indian EV Drivers</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card" data-nav="stations">
+            <div class="feature-icon">🗺️</div>
+            <h3>Interactive Bhopal Grid Map</h3>
+            <p>Live Leaflet map covering 20+ hubs from Bairagarh Airport to Misrod, with instant "Near Me" GPS sorting and route preview.</p>
+          </div>
+          <div class="feature-card" data-nav="stations">
+            <div class="feature-icon">⏱️</div>
+            <h3>Advance Slot Reservation</h3>
+            <p>Book CCS2, Type-2, CHAdeMO, or Ather Grid connectors in advance for specific date &amp; time windows with zero queue waiting.</p>
+          </div>
+          <div class="feature-card" data-nav="stations">
+            <div class="feature-icon">💳</div>
+            <h3>India UPI &amp; Card Gateway</h3>
+            <p>Instant checkout supporting UPI QR/ID (GPay, PhonePe, Paytm), Cards, NetBanking, VoltWallet &amp; automated GST billing.</p>
+          </div>
+          <div class="feature-card" data-nav="leaderboard">
+            <div class="feature-icon">🏆</div>
+            <h3>Green Drivers Leaderboard</h3>
+            <p>Track Bhopal's most active EV drivers by kWh charged, sessions, and CO₂ saved. Earn Eco-Points on every charge.</p>
+          </div>
+          <div class="feature-card" data-nav="snake">
+            <div class="feature-icon">🐍</div>
+            <h3>Cyber-Snake Arcade</h3>
+            <p>Play our neon Snake game directly while your battery charges from 20% to 80% and unlock bonus Eco-Points.</p>
+          </div>
+          <div class="feature-card" data-nav="chatbot">
+            <div class="feature-icon">🤖</div>
+            <h3>India EV AI Assistant</h3>
+            <p>Ask about Bhopal stations, PM E-DRIVE &amp; MP EV policy, RTO exemptions, Tata/MG/Ather specs, or Bhopal–Indore routes.</p>
+          </div>
+          <div class="feature-card" data-nav="stations">
+            <div class="feature-icon">🧭</div>
+            <h3>1-Tap Navigation &amp; Issue Report</h3>
+            <p>Every station features Google Maps turn-by-turn navigation plus instant fault reporting synced straight to Admin.</p>
+          </div>
+          <div class="feature-card" data-nav="admin">
+            <div class="feature-icon">🛡️</div>
+            <h3>Real-Time Admin Control Center</h3>
+            <p>Manage Bhopal stations, toggle live charger status, inspect revenue analytics, add new hubs, and resolve fault tickets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section class="section-block tech-stack-section" id="tech-stack">
+        <div class="section-header">
+          <span class="section-kicker">SYSTEM ARCHITECTURE</span>
+          <h2>Technology Stack &amp; Engineering</h2>
+          <p class="section-desc">Engineered for zero-latency client telemetry, resilient offline-ready state persistence, and clean modular architecture.</p>
+        </div>
+        <div class="tech-grid" id="tech-stack-grid">
+          <!-- Populated from js/data.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. STATIONS MAP & BOOKING VIEW ==================== -->
+    <section id="view-stations" class="view">
+      <div class="view-toolbar">
+        <div class="toolbar-left">
+          <div>
+            <h2 class="view-title">Bhopal Live EV Charging Map</h2>
+            <p class="view-sub" id="location-status-text">Showing all 20 verified charging hubs across Bhopal, Madhya Pradesh, India</p>
+          </div>
+        </div>
+        <div class="toolbar-controls">
+          <div class="search-box">
+            <input type="text" id="station-search-input" placeholder="Search area, station, address (e.g. MP Nagar, Kolar, DB Mall)..." />
+          </div>
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="available">Available Now</option>
+            <option value="busy">Busy / High Load</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+          <select id="filter-connector" aria-label="Filter by connector">
+            <option value="all">All Connectors</option>
+            <option value="CCS2">CCS2 (Fast DC)</option>
+            <option value="Type 2">Type 2 (AC)</option>
+            <option value="CHAdeMO">CHAdeMO</option>
+            <option value="Ather Grid">Ather Grid (2W)</option>
+            <option value="Bharat DC-001">Bharat DC-001</option>
+          </select>
+          <button class="btn btn-neon" id="near-me-btn">
+            <span>📍 Near Me</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="simulate-gps-btn" title="Simulate Bhopal GPS (MP Nagar)">
+            🎯 Sim Bhopal GPS
+          </button>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Station List Sidebar -->
+        <aside class="station-sidebar">
+          <div class="sidebar-header">
+            <span id="station-count-label" class="mono text-xs text-cyan">20 STATIONS FOUND</span>
+            <button class="link-btn text-xs" id="reset-filters-btn">Reset Filters</button>
+          </div>
+          <div class="station-list" id="station-list">
+            <!-- Station cards rendered dynamically -->
+          </div>
+        </aside>
+
+        <!-- Interactive Map Canvas + Route HUD -->
+        <div class="map-container-wrap">
+          <div id="bhopal-map" class="map-canvas"></div>
+          <div id="fallback-map-notice" class="fallback-notice hidden">
+            <span>⚡ Interactive Grid Map Mode (Offline-Resilient Vector View)</span>
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><i class="dot dot-emerald"></i> Available</span>
+            <span class="legend-item"><i class="dot dot-amber"></i> Busy</span>
+            <span class="legend-item"><i class="dot dot-red"></i> Maintenance</span>
+            <span class="legend-item"><i class="dot dot-cyan"></i> Your Location</span>
+            <button type="button" class="btn btn-outline btn-xs" id="toggle-map-mode-btn" title="Switch Map Layer">🛰 Grid View</button>
+          </div>
+          <div class="route-hud hidden" id="route-hud">
+            <div class="route-hud-info">
+              <span class="mono text-xs text-cyan">ACTIVE NAVIGATION ROUTE</span>
+              <strong id="route-dest-name">Station</strong>
+              <span id="route-meta" class="text-xs text-muted">-- km • -- mins</span>
+            </div>
+            <div class="route-hud-actions">
+              <a id="route-gmaps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Open Google Maps ↗</a>
+              <button id="clear-route-btn" class="btn btn-outline btn-xs">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEADERBOARD VIEW ==================== -->
+    <section id="view-leaderboard" class="view">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">COMMUNITY IMPACT • MP-04</span>
+          <h2 class="view-title">Top EV Drivers Leaderboard</h2>
+          <p class="view-sub">Ranked by total kWh charged, completed sessions, and carbon emissions prevented across Bhopal &amp; India.</p>
+        </div>
+        <div class="filter-pills" id="leaderboard-filter">
+          <button class="pill-btn active" data-lb="all">All Time</button>
+          <button class="pill-btn" data-lb="bhopal">Bhopal Legends</button>
+          <button class="pill-btn" data-lb="month">This Month</button>
+        </div>
+      </div>
+
+      <div class="my-rank-banner" id="my-rank-banner">
+        <!-- Highlight current user rank dynamically -->
+      </div>
+
+      <div class="podium-grid" id="leaderboard-podium">
+        <!-- Top 3 cards -->
+      </div>
+
+      <div class="glass-card table-wrap">
+        <table class="data-table" id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Driver</th>
+              <th>Primary EV</th>
+              <th>Home Zone</th>
+              <th>Sessions</th>
+              <th>Energy Charged</th>
+              <th>CO₂ Saved</th>
+              <th>Badge</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SNAKE GAME (CHARGE & PLAY) ==================== -->
+    <section id="view-snake" class="view">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">IN-STATION ENTERTAINMENT</span>
+          <h2 class="view-title">Cyber-Snake // Charge &amp; Play</h2>
+          <p class="view-sub">Stay entertained while your EV tops up! Every 50 points awards +10 Volt Eco-Points toward charging discounts.</p>
+        </div>
+      </div>
+
+      <div class="snake-layout">
+        <div class="glass-card snake-board-card">
+          <div class="snake-hud">
+            <div class="hud-stat">
+              <span class="hud-label">SCORE</span>
+              <span class="hud-val text-cyan" id="snake-score">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">HIGH SCORE</span>
+              <span class="hud-val text-emerald" id="snake-high-score">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">SPEED</span>
+              <span class="hud-val text-amber" id="snake-level">1x</span>
+            </div>
+            <div class="hud-actions">
+              <button class="btn btn-primary btn-sm" id="snake-start-btn">▶ Start Game</button>
+              <button class="btn btn-outline btn-sm" id="snake-pause-btn">⏸ Pause</button>
+            </div>
+          </div>
+
+          <div class="snake-canvas-wrap">
+            <canvas id="snake-canvas" width="440" height="440"></canvas>
+            <div class="snake-overlay" id="snake-overlay">
+              <h3>NEON CYBER-SNAKE</h3>
+              <p>Collect green energy cells &amp; golden turbo orbs. Avoid walls and your own tail!</p>
+              <button class="btn btn-primary" id="snake-overlay-play">Launch Grid Snake</button>
+            </div>
+          </div>
+
+          <!-- Mobile / Mouse D-Pad -->
+          <div class="dpad-controls" aria-label="Snake Game Controls">
+            <button class="dpad-btn" data-dir="UP">▲</button>
+            <div class="dpad-mid">
+              <button class="dpad-btn" data-dir="LEFT">◀</button>
+              <button class="dpad-btn" data-dir="DOWN">▼</button>
+              <button class="dpad-btn" data-dir="RIGHT">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="snake-side">
+          <div class="glass-card charging-sim-card">
+            <div class="card-head-row">
+              <h3>Live Vehicle Charging Telemetry</h3>
+              <span class="status-pill status-available" id="sim-charge-pill">⚡ CHARGING</span>
+            </div>
+            <p class="text-xs text-muted" id="sim-station-name">Connected: Statiq MLCP Hub, MP Nagar Zone-1</p>
+            <div class="battery-meter">
+              <div class="battery-fill" id="sim-battery-fill" style="width: 48%"></div>
+              <span class="battery-pct" id="sim-battery-pct">48%</span>
+            </div>
+            <div class="charge-stats-mini">
+              <div><span>Power</span><strong class="text-cyan">58.4 kW</strong></div>
+              <div><span>Est. Full</span><strong id="sim-eta">22 min</strong></div>
+              <div><span>Eco-Points</span><strong class="text-emerald" id="user-eco-points">120 pts</strong></div>
+            </div>
+            <button class="btn btn-outline btn-sm w-full" id="boost-charge-sim-btn">Simulate +5% Charge Progress</button>
+          </div>
+
+          <div class="glass-card">
+            <h3>How Controls Work</h3>
+            <ul class="clean-list">
+              <li>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> on desktop.</li>
+              <li>Use the <strong>on-screen D-Pad</strong> on touchscreens or mouse.</li>
+              <li>Press <strong>Space</strong> to Pause/Resume anytime.</li>
+              <li><strong>Green Orb:</strong> +10 Score &nbsp;|&nbsp; <strong>Golden Turbo Orb:</strong> +30 Score!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INDIA EV AI CHATBOT ==================== -->
+    <section id="view-chatbot" class="view">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">INDIA &amp; MP EV INTELLIGENCE</span>
+          <h2 class="view-title">VoltAI — India EV Assistant</h2>
+          <p class="view-sub">Ask anything about Bhopal live stations, Indian EV cars/scooters, PM E-DRIVE subsidies, MP RTO tax, connectors, or highway trips.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="clear-chat-btn">Clear Chat</button>
+      </div>
+
+      <div class="chat-layout">
+        <div class="glass-card chat-window">
+          <div class="chat-messages" id="chat-messages">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="chat-suggestions" id="chat-suggestions">
+            <button class="chip-btn" data-q="Which charging stations are available right now in MP Nagar or DB Mall?">Available in MP Nagar?</button>
+            <button class="chip-btn" data-q="What are the EV subsidies and RTO exemptions in Madhya Pradesh and PM E-DRIVE?">MP EV Policy &amp; Subsidy</button>
+            <button class="chip-btn" data-q="Can I drive my Tata Nexon EV from Bhopal to Indore or Ujjain?">Bhopal to Indore Route</button>
+            <button class="chip-btn" data-q="Explain CCS2 vs Type 2 vs Bharat DC-001 connectors in India">CCS2 vs Type 2 India</button>
+            <button class="chip-btn" data-q="What is the cheapest charging station in Bhopal right now?">Cheapest in Bhopal</button>
+          </div>
+          <form class="chat-input-form" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Ask VoltAI about Bhopal stations, Indian EVs, tariffs, or subsidies..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Send ⚡</button>
+          </form>
+        </div>
+
+        <aside class="chat-knowledge-side">
+          <div class="glass-card">
+            <h3>India EV Quick Facts</h3>
+            <div class="fact-item">
+              <span class="fact-tag">GST Rate</span>
+              <p>Electric vehicles &amp; public EV charging services in India enjoy a concessional <strong>5% GST</strong>.</p>
+            </div>
+            <div class="fact-item">
+              <span class="fact-tag">MP Policy</span>
+              <p>Madhya Pradesh offers <strong>100% road tax &amp; registration waiver</strong> perks under state EV promotion guidelines for eligible classes.</p>
+            </div>
+            <div class="fact-item">
+              <span class="fact-tag">Bhopal Tariff</span>
+              <p>Public AC charging in Bhopal averages <strong>₹10–₹14/kWh</strong>; DC Fast Charging (60–120 kW) ranges <strong>₹16–₹22/kWh</strong>.</p>
+            </div>
+            <div class="fact-item">
+              <span class="fact-tag">Helpline</span>
+              <p>MP Urja Vikas Nigam &amp; Bhopal Smart City EV Support integrated with live fault reporting.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ADMIN PANEL ==================== -->
+    <section id="view-admin" class="view">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">GRID OPERATIONS CENTER</span>
+          <h2 class="view-title">Admin Control Panel</h2>
+          <p class="view-sub">Monitor Bhopal station telemetry, resolve user-reported charge issues, manage pricing, and track revenue.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn btn-neon btn-sm" id="admin-add-station-btn">+ Add Bhopal Station</button>
+        </div>
+      </div>
+
+      <div id="admin-auth-gate" class="glass-card admin-gate hidden">
+        <h3>Admin Authentication Required</h3>
+        <p>Sign in with an Admin account to control live grid statuses, pricing, and issue resolution.</p>
+        <div class="admin-gate-actions">
+          <button class="btn btn-primary" id="quick-admin-login-btn">⚡ 1-Click Demo Admin Login</button>
+          <button class="btn btn-outline" id="gate-open-auth-btn">Open Sign In Modal</button>
+        </div>
+      </div>
+
+      <div id="admin-dashboard-content">
+        <div class="admin-kpi-grid" id="admin-kpi-grid">
+          <!-- KPIs populated dynamically -->
+        </div>
+
+        <div class="admin-tabs">
+          <button class="pill-btn active" data-admin-tab="stations">Manage Stations (<span id="admin-tab-st-count">20</span>)</button>
+          <button class="pill-btn" data-admin-tab="issues">Reported Issues (<span id="admin-tab-issue-count">0</span>)</button>
+          <button class="pill-btn" data-admin-tab="bookings">All Bookings &amp; Payments (<span id="admin-tab-book-count">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Stations Management -->
+        <div class="admin-panel-tab active" id="admin-tab-stations">
+          <div class="glass-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Station &amp; Area</th>
+                  <th>Network</th>
+                  <th>Status</th>
+                  <th>Connectors</th>
+                  <th>Price (₹/kWh)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stations-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Reported Issues -->
+        <div class="admin-panel-tab" id="admin-tab-issues">
+          <div class="glass-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Station</th>
+                  <th>Issue Type</th>
+                  <th>Severity</th>
+                  <th>Reported By</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-issues-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: All Bookings -->
+        <div class="admin-panel-tab" id="admin-tab-bookings">
+          <div class="glass-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>User</th>
+                  <th>Station</th>
+                  <th>Slot Date &amp; Time</th>
+                  <th>Connector</th>
+                  <th>Amount (₹)</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating AI Quick Launcher (hidden when already on chatbot tab) -->
+  <button class="floating-ai-btn" id="floating-ai-btn" title="Ask VoltAI EV Assistant">
+    <span>🤖</span>
+    <span class="floating-ai-label">EV AI Help</span>
+  </button>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign In to VoltBhopal</h3>
+        <button class="modal-close" data-close-modal="auth-modal">✕</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login">Login</button>
+        <button class="auth-tab" data-auth-mode="signup">Create Account</button>
+      </div>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group signup-only hidden">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email or Mobile</label>
+          <input type="text" id="auth-email" required placeholder="driver@bhopal.ev" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+        <div class="form-group signup-only hidden">
+          <label for="auth-vehicle">Your EV Model (India)</label>
+          <select id="auth-vehicle">
+            <option value="Tata Nexon.ev LR">Tata Nexon.ev LR</option>
+            <option value="Tata Tiago.ev">Tata Tiago.ev</option>
+            <option value="Tata Punch.ev">Tata Punch.ev</option>
+            <option value="MG ZS EV">MG ZS EV</option>
+            <option value="MG Windsor EV">MG Windsor EV</option>
+            <option value="Mahindra BE 6">Mahindra BE 6</option>
+            <option value="Mahindra XUV400">Mahindra XUV400</option>
+            <option value="Ather 450X">Ather 450X (2W)</option>
+            <option value="Ola S1 Pro">Ola S1 Pro (2W)</option>
+            <option value="BYD Atto 3">BYD Atto 3</option>
+          </select>
+        </div>
+        <div class="form-group signup-only hidden">
+          <label for="auth-zone">Bhopal Home Zone</label>
+          <input type="text" id="auth-zone" placeholder="e.g. Arera Colony / MP Nagar" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn">Sign In</button>
+      </form>
+      <div class="demo-login-box">
+        <span class="text-xs text-muted">Quick Demo Access:</span>
+        <div class="demo-btn-row">
+          <button class="btn btn-outline btn-xs" id="demo-driver-btn">Demo EV Driver</button>
+          <button class="btn btn-outline btn-xs" id="demo-admin-btn">Demo Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slot Booking & Advance Reservation Modal -->
+  <div class="modal-backdrop hidden" id="booking-modal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="mono text-xs text-cyan">SLOT RESERVATION</span>
+          <h3 id="book-station-title">Station Name</h3>
+          <p class="text-xs text-muted" id="book-station-addr">Address</p>
+        </div>
+        <button class="modal-close" data-close-modal="booking-modal">✕</button>
+      </div>
+      <form id="booking-form" class="modal-form">
+        <input type="hidden" id="book-station-id" />
+        <div class="booking-mode-toggle">
+          <button type="button" class="mode-btn active" data-bmode="advance">📅 Reserve in Advance</button>
+          <button type="button" class="mode-btn" data-bmode="instant">⚡ Charge Now (Instant)</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="book-date-group">
+            <label for="book-date">Date</label>
+            <input type="date" id="book-date" required />
+          </div>
+          <div class="form-group" id="book-slot-group">
+            <label for="book-slot">Time Slot</label>
+            <select id="book-slot" required>
+              <option value="08:00 - 09:00">08:00 AM - 09:00 AM</option>
+              <option value="09:00 - 10:00">09:00 AM - 10:00 AM</option>
+              <option value="10:00 - 11:00">10:00 AM - 11:00 AM</option>
+              <option value="11:00 - 12:00">11:00 AM - 12:00 PM</option>
+              <option value="12:00 - 13:00">12:00 PM - 01:00 PM</option>
+              <option value="14:00 - 15:00">02:00 PM - 03:00 PM</option>
+              <option value="16:00 - 17:00">04:00 PM - 05:00 PM</option>
+              <option value="18:00 - 19:00">06:00 PM - 07:00 PM</option>
+              <option value="20:00 - 21:00">08:00 PM - 09:00 PM</option>
+              <option value="22:00 - 23:00">10:00 PM - 11:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-connector">Connector Type</label>
+            <select id="book-connector" required></select>
+          </div>
+          <div class="form-group">
+            <label for="book-kwh">Estimated Energy (kWh)</label>
+            <input type="number" id="book-kwh" min="5" max="80" value="25" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-vehicle">Vehicle Model</label>
+            <select id="book-vehicle">
+              <option value="Tata Nexon.ev LR">Tata Nexon.ev LR</option>
+              <option value="Tata Tiago.ev">Tata Tiago.ev</option>
+              <option value="MG ZS EV">MG ZS EV</option>
+              <option value="Mahindra BE 6">Mahindra BE 6</option>
+              <option value="Ather 450X">Ather 450X</option>
+              <option value="Ola S1 Pro">Ola S1 Pro</option>
+              <option value="Hyundai Creta Electric">Hyundai Creta Electric</option>
+              <option value="BYD Atto 3">BYD Atto 3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-reg">Vehicle Number (MP-04)</label>
+            <input type="text" id="book-reg" placeholder="MP 04 EV 2026" value="MP 04 EV 4820" required />
+          </div>
+        </div>
+
+        <div class="price-summary-box" id="booking-price-preview">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full">Proceed to Payment Gateway →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Gateway Modal (Indian UPI / Card / NetBanking / Wallet) -->
+  <div class="modal-backdrop hidden" id="payment-modal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="mono text-xs text-emerald">VOLTPAY SECURE GATEWAY • INDIA</span>
+          <h3>Complete EV Slot Payment</h3>
+        </div>
+        <button class="modal-close" data-close-modal="payment-modal">✕</button>
+      </div>
+
+      <div id="payment-checkout-step">
+        <div class="pay-summary-strip">
+          <div>
+            <span class="text-xs text-muted">Payable Amount (incl. 5% GST)</span>
+            <div class="pay-total" id="pay-total-amount">₹0.00</div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-cyan" id="pay-station-label">Station</span>
+            <div class="text-xs text-muted" id="pay-slot-label">Slot</div>
+          </div>
+        </div>
+
+        <label class="eco-redeem-toggle">
+          <input type="checkbox" id="redeem-eco-checkbox" />
+          <span>Redeem <strong>50 Eco-Points</strong> for ₹25 instant green discount</span>
+        </label>
+
+        <div class="pay-methods-tabs">
+          <button type="button" class="pay-method-btn active" data-pm="upi">UPI / QR</button>
+          <button type="button" class="pay-method-btn" data-pm="card">Card</button>
+          <button type="button" class="pay-method-btn" data-pm="netbanking">NetBanking</button>
+          <button type="button" class="pay-method-btn" data-pm="wallet">VoltWallet</button>
+        </div>
+
+        <!-- UPI Panel -->
+        <div class="pay-panel active" id="pay-panel-upi">
+          <div class="upi-box">
+            <div class="qr-sim" aria-label="UPI QR Code">
+              <div class="qr-grid"></div>
+              <span class="qr-label">SCAN &amp; PAY</span>
+            </div>
+            <div class="upi-input-col">
+              <p class="text-xs text-muted">Pay via Google Pay, PhonePe, Paytm, BHIM or enter UPI ID:</p>
+              <input type="text" id="pay-upi-id" placeholder="yourname@okaxis / @ybl" value="bhopal.ev@okicici" />
+              <div class="upi-apps">
+                <span class="upi-chip">GPay</span>
+                <span class="upi-chip">PhonePe</span>
+                <span class="upi-chip">Paytm</span>
+                <span class="upi-chip">BHIM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Panel -->
+        <div class="pay-panel" id="pay-panel-card">
+          <div class="form-group">
+            <label>Card Number (RuPay / Visa / Mastercard)</label>
+            <input type="text" id="pay-card-num" placeholder="4532 •••• •••• 8891" value="4532 7100 2234 8891" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" id="pay-card-exp" placeholder="MM/YY" value="09/29" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" id="pay-card-cvv" placeholder="•••" value="412" />
+            </div>
+          </div>
+        </div>
+
+        <!-- NetBanking Panel -->
+        <div class="pay-panel" id="pay-panel-netbanking">
+          <div class="form-group">
+            <label>Select Indian Bank</label>
+            <select id="pay-bank">
+              <option>State Bank of India (SBI)</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Bank of Baroda</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Wallet Panel -->
+        <div class="pay-panel" id="pay-panel-wallet">
+          <div class="wallet-box">
+            <span>VoltWallet Balance</span>
+            <strong class="text-emerald">₹2,450.00</strong>
+            <span class="text-xs text-muted">Instant zero-fee EV wallet deduction</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-full mt-md" id="confirm-pay-btn">Authorize &amp; Pay Securely 🔒</button>
+      </div>
+
+      <!-- Receipt Step -->
+      <div id="payment-receipt-step" class="hidden">
+        <div class="receipt-box">
+          <div class="receipt-check">✓</div>
+          <h3>Slot Confirmed &amp; Payment Successful!</h3>
+          <p class="text-xs text-muted">Your EV charging bay in Bhopal is reserved.</p>
+          <div class="receipt-details" id="receipt-details"></div>
+          <div class="receipt-actions">
+            <button class="btn btn-primary" data-close-modal="payment-modal">Done</button>
+            <button class="btn btn-neon" id="receipt-play-snake-btn">Play Snake While Charging 🐍</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Charge Issue Modal -->
+  <div class="modal-backdrop hidden" id="issue-modal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="mono text-xs text-amber">FAULT &amp; SUPPORT TICKET</span>
+          <h3>Report Charging Issue</h3>
+          <p class="text-xs text-muted" id="issue-station-name">Station</p>
+        </div>
+        <button class="modal-close" data-close-modal="issue-modal">✕</button>
+      </div>
+      <form id="issue-form" class="modal-form">
+        <input type="hidden" id="issue-station-id" />
+        <div class="form-group">
+          <label for="issue-type">Issue Category</label>
+          <select id="issue-type" required>
+            <option value="Charger Not Powering On">Charger Not Powering On</option>
+            <option value="Connector / Gun Damaged">Connector / Gun Damaged</option>
+            <option value="Power Outage / Grid Fault">Power Outage / Grid Fault</option>
+            <option value="Charging Bay Blocked">Charging Bay Blocked by Vehicle</option>
+            <option value="App / QR / Payment Failure">App / QR / Payment Failure</option>
+            <option value="Slow Charging Speed">Significantly Slow Charging Speed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="issue-severity">Severity</label>
+          <select id="issue-severity" required>
+            <option value="Medium">Medium — Partial Disruption</option>
+            <option value="Critical">Critical — Charger Unusable</option>
+            <option value="Low">Low — Minor Maintenance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="issue-desc">Details</label>
+          <textarea id="issue-desc" rows="3" required placeholder="Describe the connector number, error code, or bay condition..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-amber w-full">Submit Fault Report to Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-backdrop hidden" id="my-bookings-modal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="mono text-xs text-cyan">USER RESERVATIONS</span>
+          <h3>My Bhopal Charging Bookings</h3>
+        </div>
+        <button class="modal-close" data-close-modal="my-bookings-modal">✕</button>
+      </div>
+      <div id="my-bookings-list" class="bookings-list"></div>
+    </div>
+  </div>
+
+  <!-- Add Station Modal (Admin) -->
+  <div class="modal-backdrop hidden" id="add-station-modal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3>Add New Bhopal Charging Hub</h3>
+        <button class="modal-close" data-close-modal="add-station-modal">✕</button>
+      </div>
+      <form id="add-station-form" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Station Name</label>
+            <input type="text" id="new-st-name" required placeholder="e.g. VoltGrid Lake View Hub" />
+          </div>
+          <div class="form-group">
+            <label>Network Operator</label>
+            <input type="text" id="new-st-network" required placeholder="e.g. Tata Power / Statiq" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Full Bhopal Address</label>
+          <input type="text" id="new-st-addr" required placeholder="e.g. VIP Road, Near Lake View, Bhopal, MP 462002, India" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Bhopal Area / Zone</label>
+            <input type="text" id="new-st-area" required placeholder="e.g. Shyamla Hills" />
+          </div>
+          <div class="form-group">
+            <label>Price (₹/kWh)</label>
+            <input type="number" id="new-st-price" required value="16" min="5" max="40" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Latitude (Bhopal ~23.25)</label>
+            <input type="number" step="0.0001" id="new-st-lat" required value="23.2485" />
+          </div>
+          <div class="form-group">
+            <label>Longitude (Bhopal ~77.41)</label>
+            <input type="number" step="0.0001" id="new-st-lng" required value="77.3860" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Deploy Station to Live Grid</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (classic defer for seamless file:// and http:// compatibility) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/booking.js"></script>
+  <script defer src="js/snake.js"></script>
+  <script defer src="js/chatbot.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,777 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>VoltBhopal Project Report</title><style>
+@page { size: A4; margin: 22mm 18mm 22mm 18mm; }
+body { font-family: "Segoe UI", Georgia, Arial, sans-serif; color: #1e293b; font-size: 11pt; line-height: 1.72; max-width: 820px; margin: 0 auto; padding: 28px; background: #fff; }
+.no-print { position: sticky; top: 0; background: #0f172a; color: #f8fafc; padding: 12px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+.no-print button { background: #00d2ff; color: #041017; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+@media print { body { max-width: 100%; padding: 0; } .no-print { display: none !important; } }
+h1.cover-title { font-size: 24pt; color: #0f172a; text-align: center; margin-top: 70px; margin-bottom: 22px; line-height: 1.25; border-bottom: 3px solid #0284c7; padding-bottom: 20px; }
+h2 { font-size: 16pt; color: #0369a1; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; margin-top: 24px; margin-bottom: 14px; page-break-before: always; break-before: page; }
+h2:first-of-type { margin-top: 0; page-break-before: avoid; break-before: avoid; }
+h3 { font-size: 12.5pt; color: #0f172a; margin-top: 20px; margin-bottom: 8px; page-break-after: avoid; }
+p { margin-bottom: 11px; text-align: justify; }
+ul, ol { margin: 8px 0 14px 24px; } li { margin-bottom: 6px; }
+code { font-family: Consolas, "Courier New", monospace; background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; font-size: 9pt; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 7.5pt; line-height: 1.42; margin: 14px 0; page-break-inside: avoid; white-space: pre; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 8.2pt; line-height: 1.42; word-wrap: break-word; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; vertical-align: top; }
+th { background: #0f172a; color: #f8fafc; font-weight: 600; }
+tr:nth-child(even) td { background: #f8fafc; }
+tr { page-break-inside: avoid; }
+hr { border: none; border-top: 1px solid #cbd5e1; margin: 18px 0; }
+.caption { font-style: italic; font-size: 9.5pt; color: #475569; text-align: center; margin-top: -6px; margin-bottom: 16px; }
+</style></head><body>
+<div class="no-print"><span><strong>VoltBhopal — Academic &amp; Engineering Project Report</strong> (A4 Print-Ready)</span><button onclick="window.print()">🖨 Print / Save as PDF</button></div>
+<h2>ABSTRACT</h2>
+<p>India's transition toward electric mobility has accelerated rapidly under national initiatives such as PM E-DRIVE and state-level incentives in Madhya Pradesh. However, electric vehicle (EV) drivers in Tier-2 smart cities like <strong>Bhopal (MP-04)</strong> continue to face fragmented charging discovery across disparate Charge Point Operators (CPOs) such as Statiq, Tata Power EZ Charge, Jio-bp pulse, ChargeOon, Evdoq, ChargeZone, and Ather Grid. Drivers frequently encounter uncertainty regarding real-time connector availability, connector compatibility (<code>CCS2</code>, <code>Type 2</code>, <code>CHAdeMO</code>, <code>Bharat DC-001</code>, <code>Ather Grid</code>), lack of advance slot reservation, absence of localized fault-reporting loops, and idle waiting periods during 30–60 minute DC fast-charging sessions.</p>
+<p><strong>VoltBhopal</strong> is a modern, futuristic, zero-build Single-Page Application (SPA) engineered to unify Bhopal's urban EV charging infrastructure under a single cohesive platform. The system opens with a dedicated <strong>Authentication &amp; Information Gate</strong> (<code>#view-landing-auth</code>) introducing the platform and offering both driver login/registration and direct <strong>Admin Panel</strong> access. Once authenticated, the full platform unlocks across six integrated modules:</p>
+<ol>
+<li><strong>Interactive Bhopal Map &amp; Near-Me Finder (<code>VoltMap</code>):</strong> A dark-mode Leaflet.js geospatial interface covering <strong>20 charging stations</strong> spanning MP Nagar Zone-1, DB City Mall, Kolar Road, Chuna Bhatti, Arera Colony, Shahpura, Habibganj/Rani Kamalapati, ISBT, Hoshangabad Road, BHEL/Govindpura, New Market/TT Nagar, Lalghati, Raja Bhoj Airport, and Ayodhya Bypass—complete with Haversine GPS distance sorting, multi-provider tile fallback (CartoDB DarkMatter → OpenStreetMap dark filter → interactive SVG Bhopal Cyber-Grid), and 1-tap Google Maps navigation.</li>
+<li><strong>Advance &amp; Instant Slot Reservation + VoltPay India Gateway (<code>VoltBooking</code>):</strong> Enables date/time slot locking with double-booking conflict prevention, itemized <strong>5% Indian EV GST</strong> billing, Eco-Points redemption, and multi-rail checkout (UPI QR/ID, Cards, NetBanking, VoltWallet) producing digital transaction receipts.</li>
+<li><strong>Fault Reporting &amp; Grid Control Center (<code>VoltAdmin</code>):</strong> Allows any driver to report charger hardware/grid/bay-blocking issues directly from any station card or map popup, routing tickets immediately into an Admin Control Panel featuring live KPIs, station status/tariff overrides, new hub deployment, and ticket resolution.</li>
+<li><strong>Community Drivers Leaderboard (<code>VoltApp</code>):</strong> Ranks EV drivers by cumulative kilowatt-hours (<code>kWh</code>) charged, sessions completed, and estimated <code>CO₂</code> emissions prevented (<code>0.82 kg/kWh</code>), updating dynamically after each confirmed booking.</li>
+<li><strong>Cyber-Snake Charge &amp; Play Arcade (<code>VoltSnake</code>):</strong> An HTML5 2D Canvas arcade game synced with a live vehicle battery charging progress HUD, awarding bonus Volt Eco-Points at score milestones.</li>
+<li><strong>India-Specific EV AI Assistant (<code>VoltChatbot</code>):</strong> An intent-driven assistant querying live Bhopal station state alongside India and Madhya Pradesh policy, tariff, connector, and highway corridor knowledge (e.g., Bhopal–Indore, Bhopal–Ujjain, Bhopal–Sanchi).</li>
+</ol>
+<p>Implemented across <strong>11 modular source files totaling 5,174 lines of code</strong>, VoltBhopal demonstrates how high-reliability reactive state management (<code>VoltStore</code> backed by <code>localStorage</code>), resilient client-side geospatial engineering, and clean futuristic UI design can operate seamlessly both over local HTTP (<code>start-server.ps1</code>) and directly from the filesystem without build tooling.</p>
+<hr />
+<h2>TABLE OF CONTENTS</h2>
+<ul>
+<li><strong>Front Matter:</strong> Abstract (Page 6), Table of Contents, List of Figures, List of Tables, List of Abbreviations</li>
+<li><strong>Chapter 1:</strong> Introduction &amp; Domain Context</li>
+<li><strong>Chapter 2:</strong> Literature Review &amp; Indian EV Market Analysis</li>
+<li><strong>Chapter 3:</strong> System Requirements &amp; Feasibility Study</li>
+<li><strong>Chapter 4:</strong> Technology Stack &amp; Architectural Design</li>
+<li><strong>Chapter 5:</strong> Data Modeling, Schemas &amp; Bhopal Station Directory</li>
+<li><strong>Chapter 6:</strong> Detailed Module Design, Algorithms &amp; Code Walkthrough</li>
+<li><strong>Chapter 7:</strong> User Interface Design &amp; Cyber-EV Design System</li>
+<li><strong>Chapter 8:</strong> Implementation Metrics, Testing &amp; Verification</li>
+<li><strong>Chapter 9:</strong> Security, Limitations &amp; Future Enhancements</li>
+<li><strong>Chapter 10:</strong> Program Outcomes (PO), Program Specific Outcomes (PSO) &amp; CO–PO–PSO Mapping</li>
+<li><strong>Chapter 11:</strong> Conclusion &amp; References</li>
+<li><strong>Appendix A:</strong> Core Source Code &amp; Configuration Reference</li>
+</ul>
+<hr />
+<h2>LIST OF FIGURES</h2>
+<ul>
+<li><strong>Figure 4.1:</strong> VoltBhopal High-Level Modular System Architecture</li>
+<li><strong>Figure 4.2:</strong> Production Cloud &amp; OCPP 2.0.1 Scaling Architecture</li>
+<li><strong>Figure 5.1:</strong> Entity-Relationship &amp; Client State Schema (<code>volt_bhopal_state_v1</code>)</li>
+<li><strong>Figure 6.1:</strong> Starting Auth Gate &amp; Role-Based Routing Sequence Diagram</li>
+<li><strong>Figure 6.2:</strong> Multi-Stage Map Initialization &amp; Tile Fallback Flowchart (<code>CartoDB → OSM → SVG</code>)</li>
+<li><strong>Figure 6.3:</strong> Slot Reservation, Conflict Detection &amp; VoltPay India Checkout Flow</li>
+<li><strong>Figure 7.1:</strong> VoltBhopal View Hierarchy &amp; Responsive Layout Wireframe</li>
+</ul>
+<hr />
+<h2>LIST OF TABLES</h2>
+<ul>
+<li><strong>Table 2.1:</strong> Comparative Analysis of Indian EV Charging Platforms vs. VoltBhopal</li>
+<li><strong>Table 2.2:</strong> EV Connector Standards Prevalent in India &amp; Bhopal</li>
+<li><strong>Table 3.1:</strong> Functional Requirements Specification (<code>FR-01</code> to <code>FR-15</code>)</li>
+<li><strong>Table 3.2:</strong> Non-Functional Requirements Specification (<code>NFR-01</code> to <code>NFR-08</code>)</li>
+<li><strong>Table 4.1:</strong> Complete Technology Stack Breakdown</li>
+<li><strong>Table 5.1:</strong> <code>Station</code> &amp; <code>Connector</code> Entity Data Dictionary</li>
+<li><strong>Table 5.2:</strong> <code>User</code>, <code>Booking</code>, <code>Issue</code> &amp; <code>LeaderboardEntry</code> Data Dictionary</li>
+<li><strong>Table 5.3:</strong> Complete Directory of 20 Bhopal EV Charging Stations (<code>bpl-01</code> to <code>bpl-20</code>)</li>
+<li><strong>Table 6.1:</strong> VoltAI Intent Recognition Categories &amp; Live Data Bindings</li>
+<li><strong>Table 7.1:</strong> Cyber-EV CSS Design System Tokens</li>
+<li><strong>Table 8.1:</strong> Project Codebase File Inventory, Line Counts &amp; Byte Sizes</li>
+<li><strong>Table 8.2:</strong> Comprehensive System Test Case Matrix (<code>TC-01</code> to <code>TC-22</code>)</li>
+<li><strong>Table 10.1:</strong> Program Outcomes (<code>PO1</code>–<code>PO12</code>) Mapping &amp; Justification</li>
+<li><strong>Table 10.2:</strong> Program Specific Outcomes (<code>PSO1</code>–<code>PSO3</code>) Alignment</li>
+<li><strong>Table 10.3:</strong> CO–PO–PSO Correlation Matrix</li>
+</ul>
+<hr />
+<h2>LIST OF ABBREVIATIONS</h2>
+<table><thead><tr>
+<th>Abbreviation</th><th>Full Expansion</th><th>Context in VoltBhopal</th></tr></thead><tbody>
+<tr><td><strong>AC / DC</strong></td><td>Alternating Current / Direct Current</td><td>Slow/moderate AC (3.3–22 kW) vs. Fast DC (30–120 kW) charging</td></tr>
+<tr><td><strong>API</strong></td><td>Application Programming Interface</td><td>Browser Geolocation, DOM, Canvas, Leaflet APIs</td></tr>
+<tr><td><strong>BHEL</strong></td><td>Bharat Heavy Electricals Limited</td><td>Major industrial &amp; residential zone in East Bhopal (<code>462023</code>)</td></tr>
+<tr><td><strong>CCS2</strong></td><td>Combined Charging System Type 2</td><td>Standard Indian DC fast-charging connector for 4W EVs</td></tr>
+<tr><td><strong>CPO</strong></td><td>Charge Point Operator</td><td>Operators such as Statiq, Tata Power, Jio-bp, ChargeOon, Evdoq</td></tr>
+<tr><td><strong>CSS3</strong></td><td>Cascading Style Sheets Level 3</td><td>Design tokens, glassmorphism, dark-mode tile filters</td></tr>
+<tr><td><strong>DB Mall</strong></td><td>Dainik Bhaskar City Mall</td><td>Central commercial charging landmark in Arera Hills, Bhopal</td></tr>
+<tr><td><strong>DISCOM</strong></td><td>Distribution Company</td><td>State power utility (e.g., MPMKVVCL in Central MP)</td></tr>
+<tr><td><strong>DOM</strong></td><td>Document Object Model</td><td>Programmatic UI updates and modal/view switching</td></tr>
+<tr><td><strong>EV</strong></td><td>Electric Vehicle</td><td>2-Wheeler and 4-Wheeler battery electric vehicles</td></tr>
+<tr><td><strong>GST</strong></td><td>Goods and Services Tax</td><td>5% concessional tax rate applied to EV charging in India</td></tr>
+<tr><td><strong>HUD</strong></td><td>Heads-Up Display</td><td>Floating route navigation bar and Snake charging telemetry</td></tr>
+<tr><td><strong>IIFE</strong></td><td>Immediately Invoked Function Expression</td><td>Encapsulated module pattern (<code>window.VoltMap</code>, etc.)</td></tr>
+<tr><td><strong>ISBT</strong></td><td>Inter-State Bus Terminal</td><td>Major Habibganj transit hub in Bhopal</td></tr>
+<tr><td><strong>kW / kWh</strong></td><td>Kilowatt / Kilowatt-hour</td><td>Charger power rating (kW) vs. energy dispensed (kWh)</td></tr>
+<tr><td><strong>LECCS</strong></td><td>Light Electric Combined Charging System</td><td>Indian BIS standard for light electric 2W/3W fast charging</td></tr>
+<tr><td><strong>MLCP</strong></td><td>Multi-Level Car Parking</td><td>MP Nagar Zone-1 multi-level EV charging hub</td></tr>
+<tr><td><strong>MP-04</strong></td><td>Madhya Pradesh RTO Code 04 (Bhopal)</td><td>Regional vehicle registration &amp; city identifier</td></tr>
+<tr><td><strong>NH-46 / NH-12</strong></td><td>National Highway 46 / 12</td><td>Hoshangabad Road / Narmadapuram highway corridor</td></tr>
+<tr><td><strong>NLP</strong></td><td>Natural Language Processing</td><td>Keyword/intent matching inside <code>VoltChatbot</code></td></tr>
+<tr><td><strong>OCPP</strong></td><td>Open Charge Point Protocol</td><td>Industry standard protocol between chargers and CSMS</td></tr>
+<tr><td><strong>PM E-DRIVE</strong></td><td>PM Electric Drive Revolution in Innovative Vehicle Enhancement</td><td>National Indian EV incentive &amp; charging infrastructure scheme</td></tr>
+<tr><td><strong>RTO</strong></td><td>Regional Transport Office</td><td>Authority managing EV road tax &amp; registration waivers</td></tr>
+<tr><td><strong>SOC</strong></td><td>State of Charge</td><td>Battery percentage (<code>%</code>) displayed in Charge &amp; Play HUD</td></tr>
+<tr><td><strong>SPA</strong></td><td>Single-Page Application</td><td>Client-side view switching without full page reloads</td></tr>
+<tr><td><strong>UPI</strong></td><td>Unified Payments Interface</td><td>Instant Indian mobile payment rail (<code>@okicici</code>, <code>@ybl</code>, QR)</td></tr>
+</tbody></table>
+<hr />
+<h2>CHAPTER 1: INTRODUCTION &amp; DOMAIN CONTEXT</h2>
+<h3>1.1 Overview of Electric Mobility in India &amp; Madhya Pradesh</h3>
+<p>India stands at a transformative inflection point in personal and commercial road transportation. Driven by rising urban air-quality concerns, volatile fossil fuel import costs, and ambitious national decarbonization targets, electric vehicle adoption across Indian metropolitan and Tier-2 cities has grown exponentially between 2022 and 2026. Compact electric SUVs and hatchbacks such as the <strong>Tata Nexon.ev</strong>, <strong>Tata Punch.ev</strong>, <strong>Tata Tiago.ev</strong>, <strong>MG ZS EV</strong>, <strong>MG Windsor EV</strong>, <strong>Mahindra XUV400</strong>, <strong>Mahindra BE 6</strong>, <strong>Hyundai Creta Electric</strong>, and <strong>BYD Atto 3</strong>—alongside high-volume electric two-wheelers including the <strong>Ather 450X</strong> and <strong>Ola S1 Pro</strong>—have moved electric mobility into the mainstream Indian household.</p>
+<p>Madhya Pradesh, centrally positioned along major national logistics and passenger corridors, has actively promoted electric vehicle adoption through state-level EV policies offering road tax and registration exemptions, dedicated EV tariff structures from distribution companies (DISCOMs such as MPMKVVCL), and municipal Smart City charging deployments. <strong>Bhopal (RTO Code MP-04)</strong>, the capital city of Madhya Pradesh, serves as both an administrative hub and a critical transit node connecting <strong>Indore</strong>, <strong>Ujjain</strong>, <strong>Sanchi</strong>, <strong>Pachmarhi</strong>, and <strong>Jabalpur</strong>.</p>
+<h3>1.2 Bhopal (MP-04) EV Charging Landscape &amp; Geographic Corridors</h3>
+<p>Unlike compact grid-planned cities, Bhopal features distinctive topography shaped by <strong>Bhojtal (Upper Lake)</strong>, <strong>Shahpura Lake</strong>, <strong>Arera Hills</strong>, and sprawling residential-industrial corridors. Consequently, EV charging demand in Bhopal clusters along six primary urban corridors:</p>
+<ol>
+<li><strong>Central Commercial Core (MP Nagar Zone-1, Arera Hills &amp; DB City Mall):</strong> High daily footfall from offices, coaching institutes, malls, and multiplexes drives continuous daytime demand for both 60 kW DC fast chargers and 7.4–22 kW AC destination chargers (<code>Statiq MLCP</code>, <code>Evdoq DB City Mall</code>, <code>ChargeOon</code>, <code>Ecoplug</code>).</li>
+<li><strong>Habibganj / Rani Kamalapati Railway &amp; ISBT Axis:</strong> Inter-city rail travelers, app-based EV fleet cabs, and commuters rely on high-uptime transit hubs near <strong>Chetak Bridge</strong>, <strong>Bansal Plaza</strong>, and <strong>ISBT Habibganj</strong>.</li>
+<li><strong>Southern Residential &amp; Retail Belts (Arera Colony, Shahpura &amp; Kolar Road):</strong> Rapidly growing residential clusters along <strong>Kolar Road (Sarvadharm Square, Chuna Bhatti)</strong>, <strong>Shahpura Lakefront</strong>, and <strong>Arera Colony E-6</strong> require accessible 24×7 neighborhood AC and fast DC charging.</li>
+<li><strong>Hoshangabad Road / Narmadapuram Corridor (NH-46):</strong> Spanning <strong>Bawadiya Kalan</strong>, <strong>Gulmohar / Rohit Nagar</strong>, and <strong>Misrod</strong>, this arterial highway handles heavy outbound EV traffic toward Hoshangabad and Pachmarhi and hosts high-power <strong>120 kW Jio-bp pulse</strong> and <strong>Tata Power</strong> chargers.</li>
+<li><strong>BHEL / Govindpura Industrial &amp; Eastern Bypass Axis:</strong> Serving industrial commuters, dealership hubs along <strong>JK Road</strong>, and transit travelers along <strong>Ayodhya Bypass Road</strong>.</li>
+<li><strong>Western &amp; Airport Corridor (New Market / TT Nagar, Lalghati &amp; Raja Bhoj Airport):</strong> Essential for West Bhopal shoppers near <strong>New Market / Bhadbhada Road</strong>, airport transfers in <strong>Bairagarh / Laukhedi</strong>, and drivers departing toward <strong>Indore</strong> and <strong>Ujjain</strong> via <strong>Lalghati VIP Road</strong>.</li>
+</ol>
+<h3>1.3 Problem Statement &amp; Existing Fragmentation Challenges</h3>
+<p>Despite the expanding physical presence of EV chargers across Bhopal, the digital driver experience remains fragmented and frustrating due to five core gaps:</p>
+<ul>
+<li><strong>Multi-Network Fragmentation:</strong> Chargers across Bhopal are operated by at least eight independent CPOs (<code>Statiq</code>, <code>Tata Power EZ Charge</code>, <code>Jio-bp pulse</code>, <code>Evdoq</code>, <code>ChargeOon</code>, <code>ChargeZone</code>, <code>BPCL eDrive</code>, <code>Terra Charge</code>). Drivers must install and maintain separate apps and wallets for each operator.</li>
+<li><strong>Unpredictable Bay Availability &amp; Queueing:</strong> Arriving at a 60 kW charger in MP Nagar or DB Mall only to find all CCS2 guns occupied—or blocked by an internal combustion engine (ICE) vehicle—wastes 30–60 minutes of travel time.</li>
+<li><strong>Lack of Advance Slot Locking:</strong> Most Indian public chargers operate purely on a walk-in basis, offering no mechanism to reserve a specific connector at a scheduled time window ahead of an office meeting or highway departure.</li>
+<li><strong>Slow Fault Feedback Loops:</strong> Broken connectors, local power outages, or QR scanner failures often go unreported or take days to surface in operator dashboards, causing repeated failed trips for subsequent drivers.</li>
+<li><strong>Idle Charging Wait Times &amp; Information Gaps:</strong> Even with 60 kW DC fast charging, topping up from 20% to 80% takes 25–45 minutes. Drivers lack integrated entertainment during waiting periods as well as localized answers regarding Indian EV tariffs, MP RTO policies, and Bhopal-origin highway range planning.</li>
+</ul>
+<h3>1.4 Project Objectives &amp; Scope</h3>
+<p><strong>VoltBhopal</strong> was conceived and engineered to solve these real-world problems through the following concrete objectives:</p>
+<ol>
+<li><strong>Unified Bhopal EV Station Aggregator:</strong> Catalog <strong>20 charging hubs</strong> spanning all major Bhopal zones with accurate coordinates, Indian postal addresses (<code>462003</code>–<code>462047</code>), connector inventories, kW ratings, and tariffs (<code>₹/kWh</code>).</li>
+<li><strong>Authentication-First Starting Gate with Admin Access:</strong> Present a clean entry gate (<code>#view-landing-auth</code>) providing concise webapp context, driver login/signup, and a dedicated <strong>Admin Panel</strong> entry option, unlocking the full multi-module workspace only upon authentication.</li>
+<li><strong>Interactive Map, Near-Me GPS &amp; 1-Tap Navigation:</strong> Provide a dark futuristic Leaflet map with automatic tile fallback to a Bhopal Cyber-Grid vector view, Haversine GPS sorting (<code>Near Me</code> + simulated Bhopal GPS), and per-station navigation plotting both in-app routes and Google Maps directions.</li>
+<li><strong>Advance Slot Reservation &amp; Indian Payment Gateway:</strong> Build conflict-checked date/time slot reservations alongside instant charging, integrated with <strong>VoltPay India</strong> (UPI QR/ID, Cards, NetBanking, VoltWallet, Eco-Points discounts, and 5% EV GST invoicing).</li>
+<li><strong>Closed-Loop Issue Reporting &amp; Admin Control Center:</strong> Equip every station with a <strong>Report Issue</strong> workflow synced directly to an Admin Panel capable of toggling station operational status, updating tariffs, deploying new Bhopal stations, and triaging fault tickets.</li>
+<li><strong>Driver Engagement &amp; Localization:</strong> Integrate a live <strong>Top EV Drivers Leaderboard</strong>, a <strong>Cyber-Snake</strong> canvas arcade game tied to charging telemetry and Eco-Points, and <strong>VoltAI</strong>, an India/Bhopal-specific EV chatbot.</li>
+</ol>
+<h3>1.5 Target User Personas</h3>
+<ul>
+<li><strong>Daily Urban EV Commuter (Bhopal Resident):</strong> Drives a Tata Tiago.ev, Punch.ev, or Nexon.ev between Arera Colony, MP Nagar, and BHEL; uses <strong>Near Me</strong> and advance evening slot reservations.</li>
+<li><strong>Two-Wheeler City Rider:</strong> Rides an Ather 450X or Ola S1 Pro around New Market, TT Nagar, or MP Nagar; filters specifically for <strong>Ather Grid</strong> or affordable AC hubs.</li>
+<li><strong>Highway &amp; Airport Traveler:</strong> Travels between Raja Bhoj Airport, Rani Kamalapati Station, or exits toward Indore/Ujjain; relies on <strong>120 kW</strong> fast chargers, route ETAs, and VoltAI highway range tips.</li>
+<li><strong>CPO / Grid Operations Administrator:</strong> Monitors city-wide grid health, resolves blocked-bay or outage tickets, updates pricing, and provisions new Bhopal charging hubs.</li>
+</ul>
+<hr />
+<h2>CHAPTER 2: LITERATURE REVIEW &amp; INDIAN EV MARKET ANALYSIS</h2>
+<h3>2.1 Existing Charging Platforms in India</h3>
+<p>A review of prominent EV charging discovery and booking platforms operating in Madhya Pradesh and across India highlights distinct strengths and gaps:</p>
+<ul>
+<li><strong>Tata Power EZ Charge:</strong> Extensive network of 30–60 kW CCS2 and CHAdeMO chargers across dealerships and commercial properties (e.g., Govindpura JK Road, Gulmohar). Strong hardware reliability, but strictly locked to Tata Power-managed nodes.</li>
+<li><strong>Statiq:</strong> Broad multi-city aggregator strong in MP Nagar MLCP, Shahpura, and highway outlets. Provides wallet-based payments and station status, though lacks integrated driver leaderboards, idle-time entertainment, or localized AI policy guidance.</li>
+<li><strong>Jio-bp pulse:</strong> High-power 60–120 kW ultra-fast hubs (such as Bawadiya Kalan / Salaiya) paired with convenience retail, focused on proprietary stations.</li>
+<li><strong>PlugShare:</strong> Crowdsourced global station map with user check-ins and photos across Bhopal, yet offers no unified slot reservation, Indian UPI payment gateway, or admin issue-resolution workflow.</li>
+</ul>
+<h3>2.2 Comparative Feature Matrix</h3>
+<table><thead><tr>
+<th>Platform / Feature</th><th>Tata Power EZ</th><th>Statiq</th><th>PlugShare</th><th><strong>VoltBhopal (Proposed)</strong></th></tr></thead><tbody>
+<tr><td><strong>Multi-Operator Bhopal Coverage</strong></td><td>Single CPO</td><td>Partial</td><td>Crowdsourced</td><td><strong>Yes (20 Unified Bhopal Hubs)</strong></td></tr>
+<tr><td><strong>Interactive Map + Offline Vector Fallback</strong></td><td>No</td><td>No</td><td>No</td><td><strong>Yes (CartoDB + OSM + SVG Grid)</strong></td></tr>
+<tr><td><strong>Near-Me GPS Distance Sorting</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Yes (Haversine + Sim GPS)</strong></td></tr>
+<tr><td><strong>Advance Date/Time Slot Reservation</strong></td><td>Limited</td><td>Limited</td><td>No</td><td><strong>Yes (Conflict-Checked)</strong></td></tr>
+<tr><td><strong>Indian UPI / Card / Wallet Gateway + 5% GST</strong></td><td>Wallet/UPI</td><td>Wallet/UPI</td><td>No</td><td><strong>Yes (4 Rails + Eco-Points)</strong></td></tr>
+<tr><td><strong>1-Tap Google Maps + In-App Route HUD</strong></td><td>External only</td><td>External only</td><td>External only</td><td><strong>Yes (Dual Mode)</strong></td></tr>
+<tr><td><strong>Station Issue Reporting to Admin</strong></td><td>Support ticket</td><td>Support ticket</td><td>Comment only</td><td><strong>Yes (Live Admin Triage)</strong></td></tr>
+<tr><td><strong>Driver Leaderboard &amp; CO₂ Impact</strong></td><td>No</td><td>No</td><td>No</td><td><strong>Yes (Dynamic Podium &amp; Table)</strong></td></tr>
+<tr><td><strong>In-Charge Entertainment (Snake Arcade)</strong></td><td>No</td><td>No</td><td>No</td><td><strong>Yes (Cyber-Snake + Telemetry)</strong></td></tr>
+<tr><td><strong>India &amp; MP-Specific EV AI Chatbot</strong></td><td>No</td><td>No</td><td>No</td><td><strong>Yes (VoltAI Live Grid + Policy)</strong></td></tr>
+<tr><td><strong>Built-in Admin Control Panel</strong></td><td>Separate Portal</td><td>Separate Portal</td><td>No</td><td><strong>Yes (Integrated Role View)</strong></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 2.1: Comparative Analysis of Indian EV Charging Platforms vs. VoltBhopal.</em></p>
+<h3>2.3 Indian EV Policy Framework &amp; Madhya Pradesh Context</h3>
+<p>VoltBhopal incorporates domain rules directly aligned with Indian EV taxation and policy realities:</p>
+<ul>
+<li><strong>5% Concessional GST:</strong> Under India's GST Council framework, electric vehicles and EV charging station services fall under the <strong>5% GST slab</strong> (compared to 18% standard services or 28%+ cess on petrol/diesel vehicles). VoltBhopal computes <code>Math.round(subtotal * 0.05)</code> transparently on every booking preview and payment receipt.</li>
+<li><strong>PM E-DRIVE Scheme:</strong> India's national flagship EV demand and charging infrastructure scheme accelerates deployment of public fast chargers along urban hubs and highways, reinforcing the need for unified city dashboards.</li>
+<li><strong>Madhya Pradesh EV Policy &amp; DISCOM Tariffs:</strong> Madhya Pradesh provides RTO road-tax and registration incentives for eligible EV classes (registered under codes such as <code>MP-04</code> in Bhopal) and dedicated electricity metering tariffs for EV charging infrastructure. Across Bhopal's commercial hubs, AC tariffs typically range from <strong>₹12–₹14/kWh</strong> while high-speed 60–120 kW DC chargers range from <strong>₹15–₹19/kWh</strong>.</li>
+</ul>
+<h3>2.4 EV Connector Standards Prevalent in India &amp; Bhopal</h3>
+<table><thead><tr>
+<th>Connector Type</th><th>Current / Voltage</th><th>Typical Power in Bhopal</th><th>Compatible Indian Vehicles</th></tr></thead><tbody>
+<tr><td><strong>CCS2 (IEC 62196-3)</strong></td><td>High-Voltage DC</td><td>30 kW, 50 kW, 60 kW, 120 kW</td><td>Tata Nexon.ev, Punch.ev, Tiago.ev, MG ZS EV, Windsor EV, Mahindra BE 6, XUV400, BYD Atto 3, Hyundai Creta EV</td></tr>
+<tr><td><strong>Type 2 (IEC 62196-2)</strong></td><td>Single / Three-Phase AC</td><td>7.4 kW, 22 kW</td><td>All Indian 4W EVs (onboard AC charger) &amp; select scooters</td></tr>
+<tr><td><strong>CHAdeMO</strong></td><td>DC Fast</td><td>50 kW</td><td>Legacy Nissan Leaf, select Mitsubishi/early fleet models</td></tr>
+<tr><td><strong>Bharat DC-001 (GB/T)</strong></td><td>Low-Voltage DC (48–72V)</td><td>15 kW</td><td>Early fleet EVs (Tata Tigor EV fleet, Mahindra e-Verito)</td></tr>
+<tr><td><strong>Ather Grid / 15A Socket</strong></td><td>AC / Proprietary 2W DC</td><td>3.3 kW</td><td>Ather 450X, Ola S1 Pro, TVS iQube, Bajaj Chetak</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 2.2: EV Connector Standards Prevalent in India &amp; Bhopal.</em></p>
+<hr />
+<h2>CHAPTER 3: SYSTEM REQUIREMENTS &amp; FEASIBILITY STUDY</h2>
+<h3>3.1 Functional Requirements Specification</h3>
+<table><thead><tr>
+<th>Req ID</th><th>Module</th><th>Requirement Description</th><th>Verification Anchor</th></tr></thead><tbody>
+<tr><td><strong>FR-01</strong></td><td>Auth Starting Gate</td><td>Unauthenticated visitors see only the Starting Gate (<code>#view-landing-auth</code>) with platform summary, Login/Signup form, Demo Driver button, and Admin Panel option.</td><td><code>syncAuthVisibility()</code>, <code>navigate()</code></td></tr>
+<tr><td><strong>FR-02</strong></td><td>Post-Login Unlock</td><td>Upon successful authentication, reveal full navigation (<code>Home</code>, <code>Map &amp; Book</code>, <code>Leaderboard</code>, <code>Charge &amp; Play</code>, <code>EV AI Chat</code>, <code>Admin Panel</code>), <code>My Bookings</code>, and floating AI launcher.</td><td><code>completeLogin()</code> in <code>app.js</code></td></tr>
+<tr><td><strong>FR-03</strong></td><td>Bhopal Hub Directory</td><td>Store and render 20 Bhopal charging stations with full Indian postal addresses, coordinates, network, tariff, kW power, connectors, and amenities.</td><td><code>VOLT_DATA.STATIONS</code> in <code>data.js</code></td></tr>
+<tr><td><strong>FR-04</strong></td><td>Real-Time Status</td><td>Display live per-station (<code>available</code>, <code>busy</code>, <code>maintenance</code>) and per-connector (<code>free/total</code>) status updated via telemetry tick and admin overrides.</td><td><code>tickTelemetry()</code>, <code>updateStation()</code></td></tr>
+<tr><td><strong>FR-05</strong></td><td>Interactive Map</td><td>Render Bhopal map via Leaflet (<code>CartoDB Dark</code> → <code>OSM Dark</code> → <code>SVG Cyber-Grid</code> fallback) with color-coded markers, popups, and manual layer toggle.</td><td><code>VoltMap.init()</code>, <code>attachTileLayer()</code></td></tr>
+<tr><td><strong>FR-06</strong></td><td>Near Me GPS</td><td>Detect browser geolocation (or anchor to Bhopal Central / Simulated Bhopal GPS) and sort stations nearest-first using Haversine distance (<code>km</code>).</td><td><code>findNearMe()</code>, <code>calcDistanceKm()</code></td></tr>
+<tr><td><strong>FR-07</strong></td><td>Station Navigation</td><td>Every station provides a <strong>Navigate</strong> action that plots an in-app route line + ETA HUD and provides a deep link to Google Maps turn-by-turn directions.</td><td><code>navigateToStation()</code> in <code>map.js</code></td></tr>
+<tr><td><strong>FR-08</strong></td><td>Advance &amp; Instant Booking</td><td>Allow users to schedule advance date/time slots or lock an immediate bay, preventing double-booking conflicts on identical station/date/slot/connector tuples.</td><td><code>handleBookingSubmit()</code> in <code>booking.js</code></td></tr>
+<tr><td><strong>FR-09</strong></td><td>Payment Gateway</td><td>Simulate Indian checkout via UPI (QR + ID validation), Card, NetBanking, and VoltWallet with optional 50 Eco-Points (<code>₹25</code>) redemption and 5% GST receipt.</td><td><code>processPayment()</code> in <code>booking.js</code></td></tr>
+<tr><td><strong>FR-10</strong></td><td>Issue Reporting</td><td>Provide a <strong>Report Issue</strong> modal on every station to submit category, severity, and details into <code>VoltStore.issues</code>.</td><td><code>openIssueModal()</code>, <code>handleIssueSubmit()</code></td></tr>
+<tr><td><strong>FR-11</strong></td><td>Driver Leaderboard</td><td>Rank drivers by <code>kWh</code> charged, sessions, and <code>CO₂</code> saved (<code>0.82 kg/kWh</code>) with podium top-3 and filter pills (<code>All Time</code>, <code>Bhopal Legends</code>, <code>This Month</code>).</td><td><code>renderLeaderboard()</code> in <code>app.js</code></td></tr>
+<tr><td><strong>FR-12</strong></td><td>Cyber-Snake Arcade</td><td>Provide a playable 20×20 HTML5 Canvas Snake game with keyboard + D-pad controls, golden turbo orbs, high scores, Eco-Points rewards, and live battery HUD.</td><td><code>VoltSnake</code> in <code>snake.js</code></td></tr>
+<tr><td><strong>FR-13</strong></td><td>India EV AI Chatbot</td><td>Answer natural-language queries on live Bhopal stations, cheapest/fastest hubs, PM E-DRIVE &amp; MP EV policies, Indian EVs, connectors, and highway trips.</td><td><code>generateIndiaEvReply()</code> in <code>chatbot.js</code></td></tr>
+<tr><td><strong>FR-14</strong></td><td>Admin Control Center</td><td>Allow Admin users to view KPIs, change station statuses/tariffs, deploy new Bhopal stations, triage/resolve fault tickets, and inspect all bookings.</td><td><code>VoltAdmin</code> in <code>admin.js</code></td></tr>
+<tr><td><strong>FR-15</strong></td><td>Tech Stack Showcase</td><td>Present the system's technology stack and cloud scaling architecture directly on the Opening Home Page.</td><td><code>renderTechStack()</code> in <code>app.js</code></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 3.1: Functional Requirements Specification (<code>FR-01</code> to <code>FR-15</code>).</em></p>
+<h3>3.2 Non-Functional Requirements</h3>
+<table><thead><tr>
+<th>Req ID</th><th>Quality Attribute</th><th>Target Specification</th></tr></thead><tbody>
+<tr><td><strong>NFR-01</strong></td><td><strong>Zero-Build Portability</strong></td><td>Runs directly via <code>file:///</code> or any static HTTP server (<code>start-server.ps1</code>) without Node.js, Webpack, or Python runtime dependencies.</td></tr>
+<tr><td><strong>NFR-02</strong></td><td><strong>Network Resilience</strong></td><td>Automatic 3-tier map degradation (<code>CartoDB</code> → <code>OpenStreetMap</code> → <code>Bhopal SVG Vector Grid</code>) guarantees map usability even in restricted or offline environments.</td></tr>
+<tr><td><strong>NFR-03</strong></td><td><strong>Client Latency</strong></td><td>UI view transitions, filtering across 20+ stations, and chatbot intent responses execute in <code>&lt; 50 ms</code> client-side (with simulated <code>650 ms</code> payment gateway feedback).</td></tr>
+<tr><td><strong>NFR-04</strong></td><td><strong>State Persistence</strong></td><td>User sessions, added stations, bookings, fault tickets, snake high scores, and leaderboard contributions persist across page reloads in <code>localStorage</code>.</td></tr>
+<tr><td><strong>NFR-05</strong></td><td><strong>Responsive Layout</strong></td><td>Adapts cleanly across desktop (<code>&gt; 1060px</code>), tablet (<code>821px–1060px</code>), and mobile (<code>≤ 820px</code>) with collapsible navigation drawer and touch D-pad.</td></tr>
+<tr><td><strong>NFR-06</strong></td><td><strong>Visual Ergonomics</strong></td><td>High-contrast dark-mode palette (<code>#050811</code> background with <code>#00f0ff</code> / <code>#00ff9d</code> accents) optimized for in-car night/evening readability.</td></tr>
+<tr><td><strong>NFR-07</strong></td><td><strong>Code Modularity</strong></td><td>Strict separation of concerns across 8 domain-scoped JavaScript modules communicating through a single reactive store (<code>window.VoltStore</code>).</td></tr>
+<tr><td><strong>NFR-08</strong></td><td><strong>Data Integrity</strong></td><td>Slot conflict detection and HTML-escaped chatbot output prevent double bookings and markup injection in user messages.</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 3.2: Non-Functional Requirements Specification (<code>NFR-01</code> to <code>NFR-08</code>).</em></p>
+<h3>3.3 Hardware &amp; Software Requirements</h3>
+<ul>
+<li><strong>Client Hardware:</strong> Any modern PC, laptop, tablet, or smartphone with ≥ 2 GB RAM and a 60 Hz display.</li>
+<li><strong>Supported Browsers:</strong> Google Chrome 100+, Microsoft Edge 100+, Mozilla Firefox 100+, or Safari 15+ (with HTML5 Canvas, ES6+, <code>localStorage</code>, and optional Geolocation API support).</li>
+<li><strong>Local Server (Optional):</strong> Windows PowerShell 5.1+ (<code>System.Net.HttpListener</code>) via <code>start-server.ps1</code> on port <code>8765</code>, or direct browser launch of <code>index.html</code>.</li>
+<li><strong>External Optional CDN Assets:</strong> <code>unpkg.com/leaflet@1.9.4</code> (Leaflet CSS/JS), Google Fonts (<code>Inter</code>, <code>Space Grotesk</code>, <code>JetBrains Mono</code>), CartoDB / OpenStreetMap raster tiles (with built-in SVG fallback if offline).</li>
+</ul>
+<h3>3.4 Feasibility Analysis</h3>
+<ul>
+<li><strong>Technical Feasibility:</strong> 100% feasible using standardized browser APIs (DOM, Canvas, Geolocation, <code>localStorage</code>) and classic <code>defer</code> script loading, eliminating cross-origin ES module errors when opened over <code>file://</code>.</li>
+<li><strong>Operational Feasibility:</strong> Designed around familiar Indian EV workflows (MP-04 registration numbers, UPI QR/IDs, 5% GST invoicing, Bhopal landmark areas), requiring minimal onboarding for drivers or station operators.</li>
+<li><strong>Economic Feasibility:</strong> Zero licensing or proprietary map-API billing costs (Leaflet + OpenStreetMap/CartoDB + local PowerShell server), making academic deployment and prototype demonstration cost-free.</li>
+</ul>
+<hr />
+<h2>CHAPTER 4: TECHNOLOGY STACK &amp; ARCHITECTURAL DESIGN</h2>
+<h3>4.1 Zero-Build Modular Frontend Architecture</h3>
+<p>VoltBhopal intentionally avoids heavy runtime bundlers so that every file can be audited, modified, and executed directly. Instead of polluting the global namespace with loose functions, each JavaScript file encapsulates private state inside an <strong>IIFE (Immediately Invoked Function Expression)</strong> exposing a single clean namespace on <code>window</code>:</p>
+<ul>
+<li><code>window.VOLT_DATA</code> (<code>js/data.js</code>): Immutable seed dataset (20 Bhopal stations, leaderboard seed, initial fault issues, tech stack catalog).</li>
+<li><code>window.VoltStore</code> (<code>js/store.js</code>): Observable state container with <code>localStorage</code> persistence (<code>volt_bhopal_state_v1</code>) and subscriber notifications.</li>
+<li><code>window.VoltMap</code> (<code>js/map.js</code>): Leaflet map lifecycle, multi-tile fallback, SVG vector map, Haversine GPS sorting, and navigation route plotting.</li>
+<li><code>window.VoltBooking</code> (<code>js/booking.js</code>): Advance/instant reservation form, conflict checker, VoltPay India modal, and issue reporter.</li>
+<li><code>window.VoltSnake</code> (<code>js/snake.js</code>): 20×20 HTML5 Canvas Cyber-Snake game loop and battery telemetry simulator.</li>
+<li><code>window.VoltChatbot</code> (<code>js/chatbot.js</code>): VoltAI India/Bhopal EV assistant querying live <code>VoltStore</code> state.</li>
+<li><code>window.VoltAdmin</code> (<code>js/admin.js</code>): Role-gated Admin KPIs, station management, new hub deployment, issue triage, and booking ledger.</li>
+<li><code>window.VoltApp</code> (<code>js/app.js</code>): Top-level view router, Starting Auth Gate controller, modal manager, Leaderboard renderer, and toast notifications.</li>
+</ul>
+<table><thead><tr>
+<th>Layer</th><th>Technology / API</th><th>Purpose in VoltBhopal</th></tr></thead><tbody>
+<tr><td><strong>Structure</strong></td><td>Semantic HTML5 (<code>index.html</code>)</td><td>Multi-view SPA container, accessible modals, Canvas &amp; SVG hosts</td></tr>
+<tr><td><strong>Styling</strong></td><td>CSS3 Custom Properties (<code>styles.css</code>)</td><td>Cyber-EV dark glassmorphism, responsive grids, dark tile filter</td></tr>
+<tr><td><strong>Logic &amp; Modules</strong></td><td>Vanilla ES6+ JavaScript (8 IIFE modules)</td><td>Reactive store, booking/payment workflows, AI NLP, game engine</td></tr>
+<tr><td><strong>Geospatial</strong></td><td>Leaflet 1.9.4 + Geolocation API</td><td>Interactive Bhopal pins, popups, polylines, GPS distance sorting</td></tr>
+<tr><td><strong>Tile Providers</strong></td><td>CartoDB DarkMatter / OpenStreetMap / SVG</td><td>3-tier resilient mapping pipeline</td></tr>
+<tr><td><strong>Persistence</strong></td><td>Web Storage API (<code>localStorage</code>)</td><td>Persistent sessions, stations, bookings, issues, scores</td></tr>
+<tr><td><strong>Arcade Graphics</strong></td><td>HTML5 2D Canvas (<code>440×440</code>)</td><td>60fps-capable cyber-grid snake rendering with glow effects</td></tr>
+<tr><td><strong>Local Dev Server</strong></td><td>PowerShell <code>HttpListener</code> (<code>start-server.ps1</code>)</td><td>Zero-dependency Windows HTTP server on <code>http://localhost:8765/</code></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 4.1: Complete Technology Stack Breakdown.</em></p>
+<h3>4.2 High-Level System Architecture Diagram</h3>
+<pre>
++-----------------------------------------------------------------------------------+
+|                        PRESENTATION LAYER (index.html + styles.css)               |
+|  +--------------------+  +-------------------+  +------------------------------+  |
+|  | Starting Auth Gate |  | Map &amp; Book View   |  | Leaderboard / Snake / VoltAI |  |
+|  | (#view-landing-auth|  | (#view-stations)  |  | Admin Panel (#view-admin)    |  |
+|  +---------+----------+  +---------+---------+  +--------------+---------------+  |
++------------|-----------------------|---------------------------|------------------+
+             |                       |                           |
+             v                       v                           v
++-----------------------------------------------------------------------------------+
+|                      MODULAR CONTROLLER LAYER (window.Volt*)                      |
+|  [VoltApp] &lt;---&gt; [VoltMap] &lt;---&gt; [VoltBooking] &lt;---&gt; [VoltAdmin]                  |
+|      ^               ^                 ^                  ^                       |
+|      |               |                 |                  |                       |
+|  [VoltSnake]     [VoltChatbot]         +------------------+                       |
++------|---------------|------------------------------------|-----------------------+
+       |               |                                    |
+       v               v                                    v
++-----------------------------------------------------------------------------------+
+|               REACTIVE STATE &amp; PERSISTENCE LAYER (window.VoltStore)               |
+|  - In-Memory State Tree + Pub/Sub Listeners (notify() -&gt; renderAllViews())        |
+|  - Real-Time Telemetry Loop (tickTelemetry() every 12,000 ms)                     |
+|  - Seed Data (window.VOLT_DATA) + LocalStorage DB ('volt_bhopal_state_v1')        |
++-----------------------------------------------------------------------------------+
+       |                                                    |
+       v                                                    v
++-------------------------------+          +----------------------------------------+
+| EXTERNAL / BROWSER SERVICES   |          | LOCAL HOSTING (start-server.ps1)       |
+| - Leaflet 1.9.4 / Carto / OSM |          | - PowerShell System.Net.HttpListener   |
+| - Navigator Geolocation API   |          | - Serves static assets on :8765        |
+| - Google Maps Directions URL  |          +----------------------------------------+
++-------------------------------+
+</pre>
+<p class='caption'><em>Figure 4.1: VoltBhopal High-Level Modular System Architecture.</em></p>
+<h3>4.3 Client-Side Reactive State Engine (<code>VoltStore</code>)</h3>
+<p>To keep all views synchronized (for instance, when an Admin toggles a station from <code>Available</code> to <code>Maintenance</code>, or when a user completes a booking and their Leaderboard rank and Eco-Points immediately rise), <code>js/store.js</code> implements a lightweight publish-subscribe store:</p>
+<ul>
+<li>Every mutator (<code>login</code>, <code>logout</code>, <code>addBooking</code>, <code>cancelBooking</code>, <code>addIssue</code>, <code>updateIssueStatus</code>, <code>updateStation</code>, <code>addStation</code>, <code>updateSnakeHighScore</code>, <code>tickTelemetry</code>) mutates <code>state</code> and calls <code>notify()</code>.</li>
+<li><code>notify()</code> serializes the entire state tree to <code>localStorage</code> under the key <code>volt_bhopal_state_v1</code>, then invokes all registered subscribers.</li>
+<li><code>VoltApp</code> subscribes once on startup to trigger <code>renderAllViews()</code>, keeping the navbar, hero stats, map markers, leaderboard table, snake telemetry HUD, and admin tables 100% consistent without manual DOM synchronization bugs.</li>
+</ul>
+<h3>4.4 Mapping &amp; Geospatial Stack</h3>
+<p>Map rendering in web applications often breaks in offline environments or when hidden behind <code>display: none</code> tabs. VoltBhopal addresses both failure modes:</p>
+<ol>
+<li><strong>Lazy Initialization:</strong> <code>VoltMap.init()</code> checks whether <code>#view-stations</code> has class <code>.active</code> before instantiating <code>L.map('bhopal-map')</code>, preventing Leaflet from computing <code>0×0</code> viewport dimensions.</li>
+<li><strong>Three-Tier Tile Resilience:</strong> <code>attachTileLayer('carto')</code> loads CartoDB DarkMatter tiles and tracks <code>tilesLoadedCount</code> and <code>tileErrorCount</code>. If <code>3</code> tile errors occur or <code>0</code> tiles finish within <code>2,800 ms</code>, it automatically degrades to standard OpenStreetMap (<code>tile.openstreetmap.org</code>) styled with a CSS dark-mode inversion filter (<code>.osm-dark-tiles</code>). If OSM also fails, <code>enableFallbackMap()</code> renders a custom <strong>1000×600 SVG Bhopal Cyber-Grid Map</strong> featuring Upper Lake (Bhojtal), Shahpura Lake, Airport/Lalghati Road, Hoshangabad Road, and Kolar Road.</li>
+</ol>
+<h3>4.5 Local Development &amp; Serving Infrastructure (<code>start-server.ps1</code>)</h3>
+<p>Because target Windows environments may lack Node.js or Python, <code>start-server.ps1</code> (37 lines) leverages the native .NET <code>System.Net.HttpListener</code> class inside PowerShell to serve static <code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.json</code>, <code>.svg</code>, and <code>.png</code> MIME types on <code>http://localhost:8765/</code>. Additionally, using <code>&lt;script defer&gt;</code> instead of ES module imports ensures <code>index.html</code> runs cleanly even if opened directly via <code>file:///</code>.</p>
+<h3>4.6 Production Cloud &amp; OCPP 2.0.1 Scaling Roadmap</h3>
+<pre>
+[React / Next.js Web &amp; Mobile] ---&gt; [API Gateway (HTTPS / JWT)]
+                                           |
+          +--------------------------------+--------------------------------+
+          |                                |                                |
+          v                                v                                v
+ [Booking &amp; Auth Service]       [OCPP 2.0.1 CSMS Broker]         [VoltPay Microservice]
+ (Node.js / FastAPI + Redis)    (WebSocket Charger Telemetry)    (Razorpay / UPI Webhooks)
+          |                                |                                |
+          +--------------------------------+--------------------------------+
+                                           |
+                                           v
+                     [PostgreSQL + PostGIS Spatial Database]
+</pre>
+<p class='caption'><em>Figure 4.2: Production Cloud &amp; OCPP 2.0.1 Scaling Architecture.</em></p>
+<hr />
+<h2>CHAPTER 5: DATA MODELING, SCHEMAS &amp; BHOPAL STATION DIRECTORY</h2>
+<h3>5.1 Entity-Relationship &amp; Client State Schema</h3>
+<pre>
++----------------+       1..*       +------------------+       *..1       +-----------------+
+|     USER       |-----------------&gt;|     BOOKING      |&lt;-----------------|     STATION     |
+|----------------|                  |------------------|                  |-----------------|
+| id (PK)        |                  | id (PK: BK-xxxx) |                  | id (PK: bpl-xx) |
+| name, email    |                  | userId (FK)      |                  | name, network   |
+| role           |                  | stationId (FK)   |                  | area, address   |
+| vehicle, zone  |                  | date, slot, mode |                  | lat, lng        |
+| sessions, kwh  |                  | connector, kwh   |                  | status          |
+| ecoPoints      |                  | amount, txnId    |                  | pricePerKwh     |
++-------+--------+                  | paymentMethod    |                  | powerKw         |
+        |                           | status           |                  +--------+--------+
+        | 1..1                      +------------------+                           | 1..*
+        v                                                                          v
++--------------------+              +------------------+                  +-----------------+
+| LEADERBOARD_ENTRY  |              |      ISSUE       |                  |    CONNECTOR    |
+|--------------------|              |------------------|                  |-----------------|
+| id, name, vehicle  |              | id (PK: ISS-xxx) |&lt;-----------------| type, power     |
+| zone, sessions     |              | stationId (FK)   |                  | total, free     |
+| kwh, monthKwh      |              | type, severity   |                  +-----------------+
+| co2Kg, badge       |              | description      |
++--------------------+              | reportedBy       |
+                                    | status, createdAt|
+                                    +------------------+
+</pre>
+<p class='caption'><em>Figure 5.1: Entity-Relationship &amp; Client State Schema (<code>volt_bhopal_state_v1</code>).</em></p>
+<h3>5.2 Complete Data Dictionary</h3>
+<table><thead><tr>
+<th>Entity</th><th>Field Name</th><th>Data Type</th><th>Constraints / Example</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Station</strong></td><td><code>id</code></td><td><code>string</code></td><td>Unique (<code>'bpl-01'</code>)</td><td>Primary station identifier</td></tr>
+<tr><td><strong>Station</strong></td><td><code>name</code></td><td><code>string</code></td><td><code>'Statiq MLCP Hyper-Hub'</code></td><td>Public station name</td></tr>
+<tr><td><strong>Station</strong></td><td><code>network</code></td><td><code>string</code></td><td><code>'Statiq'</code>, <code>'Tata Power EZ Charge'</code></td><td>Charge Point Operator (CPO)</td></tr>
+<tr><td><strong>Station</strong></td><td><code>area</code></td><td><code>string</code></td><td><code>'MP Nagar Zone-1'</code></td><td>Bhopal locality / neighborhood</td></tr>
+<tr><td><strong>Station</strong></td><td><code>address</code></td><td><code>string</code></td><td>Full Indian postal address (<code>462xxx</code>)</td><td>Street, landmark, PIN code, state, India</td></tr>
+<tr><td><strong>Station</strong></td><td><code>lat</code>, <code>lng</code></td><td><code>number</code></td><td><code>23.2348</code>, <code>77.4339</code></td><td>WGS84 coordinates in Bhopal</td></tr>
+<tr><td><strong>Station</strong></td><td><code>status</code></td><td><code>enum</code></td><td><code>'available'</code> / <code>'busy'</code> / <code>'maintenance'</code></td><td>Real-time operational state</td></tr>
+<tr><td><strong>Station</strong></td><td><code>pricePerKwh</code></td><td><code>number</code></td><td><code>12</code>–<code>19</code> (<code>₹/kWh</code>)</td><td>Base energy tariff in INR</td></tr>
+<tr><td><strong>Station</strong></td><td><code>powerKw</code></td><td><code>number</code></td><td><code>22</code>, <code>30</code>, <code>50</code>, <code>60</code>, <code>120</code></td><td>Peak rated charger output (kW)</td></tr>
+<tr><td><strong>Connector</strong></td><td><code>type</code></td><td><code>string</code></td><td><code>'CCS2'</code>, <code>'Type 2'</code>, <code>'CHAdeMO'</code>, <code>'Bharat DC-001'</code>, <code>'Ather Grid'</code></td><td>Physical charging gun standard</td></tr>
+<tr><td><strong>Connector</strong></td><td><code>total</code>, <code>free</code></td><td><code>number</code></td><td><code>0 &lt;= free &lt;= total</code></td><td>Total ports vs. currently idle ports</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 5.1: <code>Station</code> &amp; <code>Connector</code> Entity Data Dictionary.</em></p>
+<table><thead><tr>
+<th>Entity</th><th>Field Name</th><th>Data Type</th><th>Example / Notes</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>User</strong></td><td><code>id</code>, <code>role</code></td><td><code>string</code></td><td><code>'demo-driver'</code>, <code>'driver'</code> / <code>'admin'</code></td><td>Identity and RBAC role</td></tr>
+<tr><td><strong>User</strong></td><td><code>vehicle</code>, <code>zone</code></td><td><code>string</code></td><td><code>'Tata Nexon.ev LR'</code>, <code>'Arera Colony, Bhopal'</code></td><td>Driver's EV and Bhopal zone</td></tr>
+<tr><td><strong>User</strong></td><td><code>ecoPoints</code></td><td><code>number</code></td><td><code>185</code> (50 pts = ₹25 discount)</td><td>Gamified reward balance</td></tr>
+<tr><td><strong>Booking</strong></td><td><code>id</code>, <code>txnId</code></td><td><code>string</code></td><td><code>'BK-90214'</code>, <code>'TXN_IN_882104'</code></td><td>Reservation &amp; gateway IDs</td></tr>
+<tr><td><strong>Booking</strong></td><td><code>mode</code>, <code>slot</code></td><td><code>string</code></td><td><code>'advance'</code> / <code>'instant'</code>, <code>'18:00 - 19:00'</code></td><td>Scheduling mode and bay window</td></tr>
+<tr><td><strong>Booking</strong></td><td><code>amount</code></td><td><code>number</code></td><td><code>470</code> (INR incl. 5% GST)</td><td>Final paid amount</td></tr>
+<tr><td><strong>Issue</strong></td><td><code>id</code>, <code>severity</code></td><td><code>string</code></td><td><code>'ISS-4091'</code>, <code>'Low'</code> / <code>'Medium'</code> / <code>'Critical'</code></td><td>Fault ticket ID &amp; priority</td></tr>
+<tr><td><strong>Issue</strong></td><td><code>status</code></td><td><code>enum</code></td><td><code>'Open'</code> / <code>'Investigating'</code> / <code>'Resolved'</code></td><td>Admin triage lifecycle state</td></tr>
+<tr><td><strong>LeaderboardEntry</strong></td><td><code>kwh</code>, <code>co2Kg</code></td><td><code>number</code></td><td><code>1842</code>, <code>Math.round(kwh * 0.82)</code></td><td>Energy charged &amp; carbon offset</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 5.2: <code>User</code>, <code>Booking</code>, <code>Issue</code> &amp; <code>LeaderboardEntry</code> Data Dictionary.</em></p>
+<h3>5.3 Complete Directory of 20 Bhopal EV Charging Stations (<code>bpl-01</code> to <code>bpl-20</code>)</h3>
+<table><thead><tr>
+<th>ID</th><th>Station Name</th><th>Network</th><th>Area</th><th>Lat / Lng</th><th>Power &amp; Tariff</th><th>Connectors &amp; Free/Total</th><th>Full Bhopal Address</th></tr></thead><tbody>
+<tr><td><strong>bpl-01</strong></td><td>Statiq MLCP Hyper-Hub</td><td>Statiq</td><td>MP Nagar Zone-1</td><td>23.2348, 77.4339</td><td>60 kW • ₹16/kWh</td><td>CCS2 (2/2), Type 2 (1/2)</td><td>MLCP, Near Raja Bhoj Restaurant, Zone-I, MP Nagar, Bhopal 462011</td></tr>
+<tr><td><strong>bpl-02</strong></td><td>Evdoq DB City Mall Basement</td><td>Evdoq</td><td>Arera Hills / DB Mall</td><td>23.2330, 77.4302</td><td>60 kW • ₹18/kWh</td><td>CCS2 (0/2), Type 2 (1/2)</td><td>Basement B3, DB City Mall, Zone-I, Arera Hills, Bhopal 462011</td></tr>
+<tr><td><strong>bpl-03</strong></td><td>ChargeOon MP Nagar Lounge</td><td>ChargeOon</td><td>MP Nagar Zone-1</td><td>23.2314, 77.4326</td><td>60 kW • ₹15/kWh</td><td>CCS2 (2/2), Bharat DC-001 (1/1)</td><td>Plot 14, Behind DB City Mall, Zone-I, MP Nagar, Bhopal 462011</td></tr>
+<tr><td><strong>bpl-04</strong></td><td>Ecoplug Zone-1 Express</td><td>Ecoplug</td><td>MP Nagar Zone-1</td><td>23.2359, 77.4368</td><td>22 kW • ₹13/kWh</td><td>Type 2 (2/2), Ather Grid (2/2)</td><td>Shop 22, Commercial Complex, MP Nagar Zone-I, Bhopal 462011</td></tr>
+<tr><td><strong>bpl-05</strong></td><td>ChargeOon Sarvadharm Kolar</td><td>ChargeOon</td><td>Kolar Road</td><td>23.1865, 77.4192</td><td>60 kW • ₹16/kWh</td><td>CCS2 (1/2), Type 2 (2/2)</td><td>Near Sarvadharm Square, Main Kolar Road, Bhopal 462042</td></tr>
+<tr><td><strong>bpl-06</strong></td><td>Rachna Trade Centre EV Point</td><td>Adani Total / Indep.</td><td>Chuna Bhatti / Kolar</td><td>23.2041, 77.4148</td><td>30 kW • ₹14/kWh</td><td>CCS2 (1/1), Type 2 (1/2)</td><td>Rachna Trade Centre, Plot 54, Chuna Bhatti, Kolar Rd, Bhopal 462016</td></tr>
+<tr><td><strong>bpl-07</strong></td><td>Arera E-6 Tata &amp; Ather Hub</td><td>Tata Power EZ</td><td>Arera Colony</td><td>23.2142, 77.4375</td><td>22 kW • ₹12/kWh</td><td>Type 2 (2/2), Ather Grid (1/2)</td><td>Sector E-6, Near Arera Convent School, Arera Colony, Bhopal 462016</td></tr>
+<tr><td><strong>bpl-08</strong></td><td>Statiq Shahpura Lakefront</td><td>Statiq</td><td>Shahpura</td><td>23.2008, 77.4256</td><td>60 kW • ₹16/kWh</td><td>CCS2 (2/2), Type 2 (1/1)</td><td>Opp. Shahpura Lake Promenade, Sector B, Shahpura, Bhopal 462016</td></tr>
+<tr><td><strong>bpl-09</strong></td><td>EV Cosmos Chetak Bridge</td><td>EV Cosmos</td><td>Habibganj</td><td>23.2339, 77.4426</td><td>60 kW • ₹17/kWh</td><td>CCS2 (0/2), Type 2 (1/1)</td><td>Near Chetak Bridge Flyover, Habibganj Road, Bhopal 462023</td></tr>
+<tr><td><strong>bpl-10</strong></td><td>Evdoq Bansal Plaza</td><td>Evdoq</td><td>Rani Kamalapati Stn</td><td>23.2212, 77.4384</td><td>60 kW • ₹17/kWh</td><td>CCS2 (1/2), Type 2 (2/2)</td><td>Ground Floor Parking, Bansal Plaza Mall, Habibganj, Bhopal 462016</td></tr>
+<tr><td><strong>bpl-11</strong></td><td>ISBT Habibganj Transit Hub</td><td>Smart City / EESL</td><td>ISBT Habibganj</td><td>23.2291, 77.4437</td><td>50 kW • ₹14/kWh</td><td>CCS2 (2/2), Bharat DC-001 (1/2)</td><td>Inter-State Bus Terminal Complex, Habibganj, Bhopal 462023</td></tr>
+<tr><td><strong>bpl-12</strong></td><td>Jio-bp pulse Bawadiya Kalan</td><td>Jio-bp pulse</td><td>Hoshangabad Road</td><td>23.1852, 77.4561</td><td>120 kW • ₹19/kWh</td><td>CCS2 (2/2), Type 2 (1/1)</td><td>Near Aakriti Ecocity, Bawadiya Kalan, Narmadapuram Rd, Bhopal 462026</td></tr>
+<tr><td><strong>bpl-13</strong></td><td>Tata Power COCO Gulmohar</td><td>Tata Power EZ</td><td>Gulmohar Colony</td><td>23.1924, 77.4412</td><td>60 kW • ₹18/kWh</td><td>CCS2 (1/2), CHAdeMO (1/1)</td><td>Near Extoll College, Rohit Nagar, Gulmohar Colony, Bhopal 462039</td></tr>
+<tr><td><strong>bpl-14</strong></td><td>Statiq CI Hyundai Misrod</td><td>Statiq</td><td>Misrod / NH-12</td><td>23.1649, 77.4658</td><td>60 kW • ₹17/kWh</td><td>CCS2 (0/1), Type 2 (0/1) [Maint.]</td><td>Service Rd, CI Hyundai, Akbarpura, Hoshangabad Rd, Bhopal 462047</td></tr>
+<tr><td><strong>bpl-15</strong></td><td>Tata Power JK Road Govindpura</td><td>Tata Power EZ</td><td>BHEL / Govindpura</td><td>23.2496, 77.4631</td><td>60 kW • ₹17/kWh</td><td>CCS2 (2/2), CHAdeMO (1/1), T2 (1/1)</td><td>Plot 56/57, Varenyam Motors, JK Rd, Govindpura Ind. Area, Bhopal 462023</td></tr>
+<tr><td><strong>bpl-16</strong></td><td>ChargeZone Durgesh Vihar BHEL</td><td>ChargeZone</td><td>BHEL / JK Road</td><td>23.2573, 77.4685</td><td>60 kW • ₹18/kWh</td><td>CCS2 (0/2), Type 2 (1/1)</td><td>Durgesh Vihar, JK Road, Near BHEL Gate Sector, Bhopal 462023</td></tr>
+<tr><td><strong>bpl-17</strong></td><td>New Market / TT Nagar Smart Hub</td><td>Smart City / HP</td><td>New Market / TT Nagar</td><td>23.2341, 77.3992</td><td>30 kW • ₹14/kWh</td><td>CCS2 (1/1), Type 2 (2/2), Ather (2/2)</td><td>Bhadbhada Road, Near BSNL Office, South TT Nagar, Bhopal 462003</td></tr>
+<tr><td><strong>bpl-18</strong></td><td>BPCL Halalpura Lalghati Hub</td><td>BPCL eDrive / Statiq</td><td>Lalghati / VIP Rd</td><td>23.2704, 77.3679</td><td>60 kW • ₹16/kWh</td><td>CCS2 (1/2), Type 2 (1/1)</td><td>Smart City BPCL Outlet, Halalpura Junction, Lalghati VIP Rd, Bhopal 462030</td></tr>
+<tr><td><strong>bpl-19</strong></td><td>Terra Charge Raja Bhoj Airport</td><td>Terra Charge / BPCL</td><td>Airport Rd / Bairagarh</td><td>23.2874, 77.3408</td><td>60 kW • ₹18/kWh</td><td>CCS2 (2/2), Type 2 (2/2)</td><td>Siraj Dokadia Rd, Near Raja Bhoj Airport, Laukhedi, Bhopal 462030</td></tr>
+<tr><td><strong>bpl-20</strong></td><td>EV Urjaa Avital Ayodhya Bypass</td><td>EV Urjaa / Avital</td><td>Ayodhya Bypass</td><td>23.2768, 77.4589</td><td>60 kW • ₹15/kWh</td><td>CCS2 (2/2), Bharat DC-001 (1/1)</td><td>Adjacent Venus Hospital, Ayodhya Bypass Road, Bhopal 462041</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 5.3: Complete Directory of 20 Bhopal EV Charging Stations (<code>bpl-01</code> to <code>bpl-20</code>).</em></p>
+<hr />
+<h2>CHAPTER 6: DETAILED MODULE DESIGN, ALGORITHMS &amp; CODE WALKTHROUGH</h2>
+<h3>6.1 Starting Gate &amp; Role-Based Authentication (<code>VoltApp</code>)</h3>
+<p>VoltBhopal enforces a clean <strong>Authentication-First Gate</strong> (<code>#view-landing-auth</code>) so that unauthenticated visitors see only the platform overview, Login/Create Account form, <strong>Quick Demo EV Driver Login</strong>, and the direct <strong>Open Admin Panel</strong> entry point (<code>#start-admin-panel-btn</code> and header <code>#header-admin-btn</code>).</p>
+<pre>
+[Visitor Opens App] ---&gt; VoltStore.getState().user === null
+                                 |
+         +-----------------------+-----------------------+
+         |                       |                       |
+         v                       v                       v
+ [Driver Login/Signup]   [Demo Driver Btn]      [Open Admin Panel Btn]
+ (#gate-auth-form)       (loginDemoDriver)      (loginDemoAdmin)
+         |                       |                       |
+         +-----------+-----------+                       |
+                     v                                   v
+         completeLogin(user, 'home')         completeLogin(admin, 'admin')
+                     |                                   |
+                     +-----------------+-----------------+
+                                       v
+                        syncAuthVisibility():
+                        - Unlocks #main-nav, #nav-bookings-btn,
+                          #mobile-menu-btn, #floating-ai-btn
+                        - Navigates to 'home' or 'admin'
+</pre>
+<p class='caption'><em>Figure 6.1: Starting Auth Gate &amp; Role-Based Routing Sequence.</em></p>
+<p>Key implementation invariants in <code>js/app.js</code>:</p>
+<ul>
+<li><strong>Navigation Guard:</strong> <code>navigate(viewId)</code> checks <code>if (!user &amp;&amp; viewId !== 'landing-auth') viewId = 'landing-auth';</code> and conversely prevents logged-in users from landing back on <code>'landing-auth'</code> until they explicitly click <code>Logout</code>.</li>
+<li><strong>Role Detection:</strong> When submitting <code>#gate-auth-form</code> or <code>#auth-form</code>, emails containing <code>'admin'</code> automatically provision <code>role: 'admin'</code>, unlocking the Admin Control Center immediately; standard emails provision <code>role: 'driver'</code>.</li>
+<li><strong>Leaderboard Auto-Registration:</strong> <code>VoltStore.login(userObj)</code> checks <code>state.leaderboard</code> for a matching user ID or name and automatically inserts new users with <code>co2Kg = Math.round(kwh * 0.82)</code> so every signed-in driver appears immediately on the leaderboard.</li>
+</ul>
+<h3>6.2 Interactive Map, Haversine "Near Me" &amp; Multi-Tier Tile Fallback (<code>VoltMap</code>)</h3>
+<p>The geospatial engine (<code>js/map.js</code>, 612 lines) handles three mission-critical workflows:</p>
+<p><strong>6.2.1 Haversine Spherical Distance Formula (<code>calcDistanceKm</code>):</strong></p>
+<p>Given user coordinates <code>(φ₁, λ₁)</code> and station coordinates <code>(φ₂, λ₂)</code> with Earth radius <code>R = 6371 km</code>:</p>
+<ul>
+<li><code>Δφ = (φ₂ - φ₁) · π / 180</code>, <code>Δλ = (λ₂ - λ₁) · π / 180</code></li>
+<li><code>a = sin²(Δφ / 2) + cos(φ₁) · cos(φ₂) · sin²(Δλ / 2)</code></li>
+<li><code>d = 2R · atan2(√a, √(1 - a))</code></li>
+</ul>
+<p>When <code>findNearMe()</code> succeeds via <code>navigator.geolocation.getCurrentPosition</code>, if the user's browser is located <code>&gt; 80 km</code> from <code>BHOPAL_CENTER</code> (<code>23.2332, 77.4343</code>), VoltMap anchors them to Bhopal Central so remote testers still receive accurate intra-Bhopal distance sorting. Users can also invoke <code>simulateBhopalGps()</code> (<code>23.2325, 77.4170</code> near Link Road / Arera Hills).</p>
+<p><strong>6.2.2 Multi-Stage Tile Fallback Flowchart:</strong></p>
+<pre>
+[navigate('stations')] ---&gt; VoltMap.init()
+                                 |
+                   Is #view-stations active?
+                     |-- NO --&gt; Render Sidebar Only &amp; Return
+                     |-- YES -&gt; Is window.L (Leaflet) defined?
+                                  |-- NO --&gt; enableFallbackMap() [SVG Grid]
+                                  |-- YES -&gt; L.map('bhopal-map') + attachTileLayer('osm')
+                                                   |
+                                      Tiles load within 3.5s &amp; &lt;3 errors?
+                                        |-- YES --&gt; Dark-Filtered OSM Active
+                                        |-- NO ---&gt; attachTileLayer('esri') + .osm-dark-tiles
+                                                          |
+                                             Esri loads within 3.5s &amp; &lt;3 errors?
+                                               |-- YES --&gt; Dark-Filtered Esri Active
+                                               |-- NO ---&gt; enableFallbackMap() [SVG Grid]
+</pre>
+<p class='caption'><em>Figure 6.2: Multi-Stage Map Initialization &amp; Tile Fallback Flowchart.</em></p>
+<p><strong>6.2.3 In-App Route Plotting &amp; Google Maps Deep-Link (<code>navigateToStation</code>):</strong></p>
+<p>Draws a dashed cyan <code>L.polyline</code> (or SVG <code>&lt;line&gt;</code> in Cyber-Grid mode) between the user's origin and target station, computes drive ETA assuming an average Bhopal urban speed of <code>28 km/h</code> (<code>Math.max(4, Math.round((dist / 28) * 60))</code>), reveals <code>#route-hud</code>, and binds <code>#route-gmaps-link</code> to <code>https://www.google.com/maps/dir/?api=1&amp;origin=LAT,LNG&amp;destination=LAT,LNG&amp;travelmode=driving</code>.</p>
+<h3>6.3 Advance &amp; Instant Slot Reservation &amp; Conflict Detection (<code>VoltBooking</code>)</h3>
+<p>Every station card and map popup links to <code>openBookingModal(stationId)</code>. Two booking modes are supported:</p>
+<ul>
+<li><strong>Reserve in Advance (<code>mode = 'advance'</code>):</strong> Reveals date (<code>min = today</code>) and 10 hourly Bhopal time windows (<code>08:00 - 09:00</code> through <code>22:00 - 23:00</code>). Before proceeding to payment, <code>handleBookingSubmit()</code> executes a strict slot-conflict scan across <code>state.bookings</code>:</li>
+</ul>
+<p>  <code>b.stationId === st.id &amp;&amp; b.date === date &amp;&amp; b.slot === slot &amp;&amp; b.connector === connector &amp;&amp; b.status !== 'Cancelled'</code></p>
+<p>  If a collision is found, submission aborts with a warning toast.</p>
+<ul>
+<li><strong>Charge Now / Instant (<code>mode = 'instant'</code>):</strong> Hides date/slot pickers, locks <code>'Immediate Bay Lock (Now)'</code>, waives the ₹20 advance reservation fee, and blocks submission if the station is currently in <code>'maintenance'</code>.</li>
+<li><strong>Indian EV Pricing Formula:</strong></li>
+<li><code>energyFee = kwh * st.pricePerKwh</code></li>
+<li><code>slotFee = (bookingMode === 'advance') ? 20 : 0</code></li>
+<li><code>gst = Math.round((energyFee + slotFee) * 0.05)</code> (5% EV GST India)</li>
+<li><code>total = energyFee + slotFee + gst</code></li>
+</ul>
+<h3>6.4 VoltPay India Payment Gateway Simulation</h3>
+<pre>
+[Booking Form Validated] ---&gt; openPaymentModal()
+                                    |
+                     Optional: Redeem 50 Eco-Points (-₹25)
+                                    |
+         +--------------+-----------+-----------+--------------+
+         |              |                       |              |
+         v              v                       v              v
+     [UPI / QR]      [Card]               [NetBanking]   [VoltWallet]
+ (checks '@' in ID) (RuPay/Visa)         (SBI/HDFC/ICICI) (₹2,450 bal)
+         |              |                       |              |
+         +--------------+-----------+-----------+--------------+
+                                    |
+                                    v
+             processPayment() (650 ms simulated gateway)
+               -&gt; Generates TXN_IN_xxxxxx &amp; BK-xxxxx
+               -&gt; VoltStore.addBooking(confirmed, ecoUsed)
+               -&gt; Credits +Eco-Points &amp; Updates Leaderboard
+               -&gt; Syncs VoltSnake.setChargingContext(station)
+               -&gt; Displays Digital Receipt (#payment-receipt-step)
+</pre>
+<p class='caption'><em>Figure 6.3: Slot Reservation, Conflict Detection &amp; VoltPay India Checkout Flow.</em></p>
+<h3>6.5 Fault Reporting &amp; Admin Control Center (<code>VoltAdmin</code>)</h3>
+<ul>
+<li><strong>Driver Fault Reporting:</strong> Clicking <strong>⚠ Issue</strong> on any station opens <code>#issue-modal</code>, allowing selection from 6 realistic Indian EV fault categories (<code>Charger Not Powering On</code>, <code>Connector / Gun Damaged</code>, <code>Power Outage / Grid Fault</code>, <code>Charging Bay Blocked</code>, <code>App / QR / Payment Failure</code>, <code>Significantly Slow Charging Speed</code>), severity (<code>Low</code>, <code>Medium</code>, <code>Critical</code>), and details. Submitting creates a ticket (<code>ISS-xxxx</code>) with status <code>'Open'</code>.</li>
+<li><strong>Admin Dashboard (<code>js/admin.js</code>):</strong> Role-gated (<code>state.user?.role === 'admin'</code>). Aggregates four real-time KPIs: Total Revenue (<code>₹</code>), Energy Dispensed (<code>kWh</code>), Open Fault Tickets, and Grid Operational Health (<code>%</code> of stations not in maintenance). Admins can change any station's status (<code>Available</code> / <code>Busy</code> / <code>Maintenance</code>) or tariff (<code>₹/kWh</code>) inline, deploy a new Bhopal station via <code>#add-station-modal</code>, update ticket statuses (<code>Open</code> / <code>Investigating</code> / <code>Resolved</code>), or switch a faulty station directly to <code>Maintenance</code>.</li>
+</ul>
+<h3>6.6 Community Impact Leaderboard (<code>VoltApp.renderLeaderboard</code>)</h3>
+<p>The Leaderboard ranks all seeded and active users using three filter modes (<code>All Time</code>, <code>Bhopal Legends</code> filtering <code>zone.includes('bhopal')</code>, and <code>This Month</code> sorting by <code>monthKwh</code>). It renders a 3-card Top Podium (<code>🥇</code>, <code>🥈</code>, <code>🥉</code>), a personalized <code>#my-rank-banner</code> displaying the signed-in user's live rank and Eco-Points, and a full tabular breakdown highlighting the user's row with <code>.is-me</code>. Carbon offset is computed consistently at <code>0.82 kg CO₂ per kWh</code> (reflecting grid-to-tailpipe savings compared to average Indian petrol passenger vehicles).</p>
+<h3>6.7 Cyber-Snake In-Charge Arcade (<code>VoltSnake</code>)</h3>
+<p>Implemented in <code>js/snake.js</code> (272 lines) using an HTML5 <code>&lt;canvas id="snake-canvas" width="440" height="440"&gt;</code> divided into a <code>20 × 20</code> grid (<code>CELL = 22 px</code>):</p>
+<ul>
+<li><strong>Controls:</strong> Desktop Arrow keys / <code>WASD</code>, <code>Space</code> to Pause/Resume, and an on-screen 4-way D-pad for touch/mouse users.</li>
+<li><strong>Scoring &amp; Progressive Speed:</strong> Standard green energy cells award <code>+10</code> points; 20% probability golden turbo orbs award <code>+30</code> points. Tick speed accelerates dynamically via <code>Math.max(68, 138 - (level - 1) * 10)</code> ms where <code>level = 1 + Math.floor(score / 50)</code>. Every 50-point milestone awards <code>+10</code> Volt Eco-Points.</li>
+<li><strong>Live Charging Telemetry HUD:</strong> Displays animated EV battery SOC (<code>%</code>), estimated minutes remaining, connected station name (auto-updated whenever a booking completes), and a manual <code>+5%</code> charge simulation button.</li>
+</ul>
+<h3>6.8 VoltAI India EV Assistant (<code>VoltChatbot</code>)</h3>
+<p><code>js/chatbot.js</code> (135 lines) provides an HTML-safe (<code>&amp;</code> and <code>&lt;</code> escaped, <code>**bold**</code> formatted) conversational interface backed by six live &amp; domain-specific intent pipelines:</p>
+<table><thead><tr>
+<th>Intent Category</th><th>Trigger Keywords</th><th>Data Source / Response Behavior</th></tr></thead><tbody>
+<tr><td><strong>Live Bhopal Area Lookup</strong></td><td><code>mp nagar</code>, <code>db mall</code>, <code>kolar</code>, <code>arera</code>, <code>shahpura</code>, <code>habibganj</code>, <code>hoshangabad</code>, <code>bhel</code>, <code>new market</code>, <code>lalghati</code>, <code>airport</code>, <code>ayodhya</code>, etc.</td><td>Queries <code>VoltStore.getState().stations</code> live for matching status, <code>kW</code>, <code>₹/kWh</code>, and full address</td></tr>
+<tr><td><strong>Cheapest Stations</strong></td><td><code>cheap</code>, <code>lowest</code>, <code>price</code>, <code>tariff</code>, <code>cost</code></td><td>Sorts live stations ascending by <code>pricePerKwh</code>, explains 5% GST &amp; Eco-Points</td></tr>
+<tr><td><strong>Fastest Available Hubs</strong></td><td><code>fast</code>, <code>120</code>, <code>hyper</code>, <code>quick</code></td><td>Filters <code>status === 'available'</code> and sorts descending by <code>powerKw</code></td></tr>
+<tr><td><strong>India &amp; MP EV Policy</strong></td><td><code>subsid</code>, <code>policy</code>, <code>rto</code>, <code>fame</code>, <code>pm e-drive</code>, <code>tax</code>, <code>mp </code></td><td>Explains PM E-DRIVE, 5% GST, MP RTO tax exemptions, DISCOM EV tariffs</td></tr>
+<tr><td><strong>Indian Connectors</strong></td><td><code>ccs2</code>, <code>type 2</code>, <code>bharat</code>, <code>connector</code>, <code>plug</code>, <code>chademo</code></td><td>Details CCS2, Type 2, Bharat DC-001, CHAdeMO, and Ather Grid/LECCS</td></tr>
+<tr><td><strong>Bhopal Highway Routes</strong></td><td><code>indore</code>, <code>ujjain</code>, <code>sanchi</code>, <code>jabalpur</code>, <code>highway</code>, <code>trip</code>, <code>range</code></td><td>Provides corridor distances (190 km Indore, 195 km Ujjain, 48 km Sanchi) &amp; exit chargers</td></tr>
+<tr><td><strong>Indian EV Models</strong></td><td><code>nexon</code>, <code>tiago</code>, <code>punch</code>, <code>mg</code>, <code>ather</code>, <code>ola</code>, <code>mahindra</code>, <code>byd</code>, <code>tata</code></td><td>Summarizes range, fast-charge times, and compatible Bhopal stations</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 6.1: VoltAI Intent Recognition Categories &amp; Live Data Bindings.</em></p>
+<hr />
+<h2>CHAPTER 7: USER INTERFACE DESIGN &amp; CYBER-EV DESIGN SYSTEM</h2>
+<h3>7.1 Cyber-EV Visual Identity &amp; CSS Design Tokens</h3>
+<p>VoltBhopal uses a cohesive dark futuristic visual language defined in <code>:root</code> of <code>css/styles.css</code> (1,352 lines), combining deep midnight backgrounds with translucent glass panels (<code>backdrop-filter: blur(16px)</code>), crisp 1px neon borders, and semantic status colors.</p>
+<table><thead><tr>
+<th>CSS Token</th><th>Value</th><th>Semantic Role</th></tr></thead><tbody>
+<tr><td><code>--bg-deep</code></td><td><code>#050811</code></td><td>Primary viewport canvas with subtle radial cyan/emerald ambient glows</td></tr>
+<tr><td><code>--bg-card</code></td><td><code>rgba(16, 25, 48, 0.85)</code></td><td>Glassmorphic card surfaces across dashboards, sidebars, and tables</td></tr>
+<tr><td><code>--cyan</code></td><td><code>#00f0ff</code></td><td>Primary brand accent, interactive borders, active routes, headings</td></tr>
+<tr><td><code>--emerald</code></td><td><code>#00ff9d</code></td><td>Available charger status, payment confirmations, CO₂ &amp; battery progress</td></tr>
+<tr><td><code>--amber</code></td><td><code>#ffb800</code></td><td>Busy charger status, fault reporting actions, turbo snake orbs</td></tr>
+<tr><td><code>--red</code></td><td><code>#ff4d6d</code></td><td>Maintenance / offline status, critical issue pills, collision alerts</td></tr>
+<tr><td><code>--purple</code></td><td><code>#8b5cf6</code></td><td>Admin Panel navigation and grid operations accents</td></tr>
+<tr><td><code>--font-display</code></td><td><code>'Space Grotesk', sans-serif</code></td><td>Hero titles, station names, KPI numerals</td></tr>
+<tr><td><code>--font-sans</code></td><td><code>'Inter', sans-serif</code></td><td>Body copy, addresses, form controls</td></tr>
+<tr><td><code>--font-mono</code></td><td><code>'JetBrains Mono', monospace</code></td><td>Telemetry tags, IDs (<code>BK-xxxx</code>, <code>ISS-xxxx</code>), kW/price badges</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 7.1: Cyber-EV CSS Design System Tokens.</em></p>
+<h3>7.2 Navigation &amp; View Hierarchy Wireframe</h3>
+<pre>
++-----------------------------------------------------------------------------+
+| [⚡ VOLTBHOPAL MP-04] | Home | Map &amp; Book | Leaderboard | Snake | AI | Admin | [Bookings] [User/Logout] |
++-----------------------------------------------------------------------------+
+|                                                                             |
+|  PRE-LOGIN: #view-landing-auth (Navbar links hidden; only Brand + Admin)    |
+|  +-----------------------------------+  +---------------------------------+ |
+|  | App Overview + 4 Feature Chips    |  | Login / Create Account Form     | |
+|  | + Tech Stack Badges               |  | + Demo Driver + Open Admin Btn  | |
+|  +-----------------------------------+  +---------------------------------+ |
+|                                                                             |
+|  POST-LOGIN: Full 6-View Workspace + 5 Interactive Modals                     |
+|  - #view-home         : Hero + Live Bhopal Metrics + Hologram + Tech Stack  |
+|  - #view-stations     : 420px Filterable Station List | 1fr Interactive Map |
+|  - #view-leaderboard  : My Rank Banner + Top 3 Podium + Full Driver Table   |
+|  - #view-snake        : 440x440 Canvas + D-Pad | Live EV Battery Telemetry  |
+|  - #view-chatbot      : VoltAI Chat + Suggestion Chips | India EV Facts     |
+|  - #view-admin        : 4 KPIs + Tabs (Stations | Fault Issues | Bookings)  |
++-----------------------------------------------------------------------------+
+</pre>
+<p class='caption'><em>Figure 7.1: VoltBhopal View Hierarchy &amp; Responsive Layout Wireframe.</em></p>
+<h3>7.3 Responsive Breakpoints &amp; Accessibility</h3>
+<ul>
+<li><strong>Desktop (<code>&gt; 1060px</code>):</strong> Two-column hero/starting gate, side-by-side <code>420px | 1fr</code> station sidebar and map workspace, 3-column leaderboard podium, and dual-pane Snake/Chat layouts.</li>
+<li><strong>Tablet (<code>≤ 1060px</code>):</strong> Collapses multi-column grids (<code>start-gate-grid</code>, <code>hero-section</code>, <code>map-workspace</code>, <code>snake-layout</code>, <code>chat-layout</code>, <code>podium-grid</code>) cleanly to single-column stacks with a <code>460px</code> map height.</li>
+<li><strong>Mobile (<code>≤ 820px</code>):</strong> Converts <code>.nav-links</code> into a toggleable vertical dropdown (<code>#mobile-menu-btn</code>), switches hero metrics to a <code>2×2</code> grid, and stacks form rows vertically.</li>
+</ul>
+<hr />
+<h2>CHAPTER 8: IMPLEMENTATION METRICS, TESTING &amp; VERIFICATION</h2>
+<h3>8.1 Codebase Inventory &amp; File Metrics</h3>
+<table><thead><tr>
+<th>File Path</th><th>Language / Role</th><th>Line Count</th><th>File Size (Bytes)</th><th>Primary Responsibilities</th></tr></thead><tbody>
+<tr><td><code>index.html</code></td><td>Semantic HTML5</td><td>1,051</td><td>48,801</td><td>Starting Auth Gate, 6 main views, 5 modals, CDN Leaflet mount</td></tr>
+<tr><td><code>css/styles.css</code></td><td>CSS3 Design System</td><td>1,352</td><td>32,154</td><td>Glassmorphism theme, responsive layouts, <code>.osm-dark-tiles</code></td></tr>
+<tr><td><code>js/data.js</code></td><td>JavaScript Dataset</td><td>445</td><td>16,393</td><td>20 Bhopal stations, leaderboard/issue seeds, Tech Stack items</td></tr>
+<tr><td><code>js/store.js</code></td><td>Reactive State Store</td><td>196</td><td>6,144</td><td><code>VoltStore</code> pub/sub, <code>localStorage</code> persistence, <code>tickTelemetry()</code></td></tr>
+<tr><td><code>js/map.js</code></td><td>Geospatial Module</td><td>612</td><td>23,660</td><td>Leaflet init, 3-tier tile fallback, SVG map, Haversine, routing</td></tr>
+<tr><td><code>js/booking.js</code></td><td>Checkout &amp; Faults</td><td>344</td><td>14,419</td><td>Advance/instant booking, conflict check, VoltPay, issue reporting</td></tr>
+<tr><td><code>js/snake.js</code></td><td>HTML5 Canvas Game</td><td>272</td><td>8,376</td><td>20×20 Cyber-Snake loop, D-pad/keyboard, battery telemetry HUD</td></tr>
+<tr><td><code>js/chatbot.js</code></td><td>India EV AI NLP</td><td>135</td><td>8,554</td><td>Live Bhopal area/price/speed queries + India/MP EV policy KB</td></tr>
+<tr><td><code>js/admin.js</code></td><td>Operations Panel</td><td>239</td><td>9,876</td><td>Role gate, KPIs, station/tariff editor, add hub, issue triage</td></tr>
+<tr><td><code>js/app.js</code></td><td>Core App Controller</td><td>491</td><td>17,453</td><td>Auth gate, view router, leaderboard renderer, toast engine</td></tr>
+<tr><td><code>start-server.ps1</code></td><td>PowerShell Server</td><td>37</td><td>1,295</td><td>Local <code>System.Net.HttpListener</code> static server on port <code>8765</code></td></tr>
+<tr><td><strong>TOTAL</strong></td><td><strong>11 Files</strong></td><td><strong>5,174</strong></td><td><strong>187,126</strong></td><td><strong>Complete Zero-Build Bhopal EV Platform</strong></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 8.1: Project Codebase File Inventory, Line Counts &amp; Byte Sizes.</em></p>
+<h3>8.2 Comprehensive System Test Case Matrix (<code>TC-01</code> to <code>TC-22</code>)</h3>
+<table><thead><tr>
+<th>Test ID</th><th>Feature / Module</th><th>Test Scenario &amp; Action</th><th>Expected System Behavior</th><th>Verification Status</th></tr></thead><tbody>
+<tr><td><strong>TC-01</strong></td><td>Starting Auth Gate</td><td>Load app with empty <code>localStorage</code> (<code>user: null</code>).</td><td>Only <code>#view-landing-auth</code> is visible; <code>#main-nav</code>, <code>#nav-bookings-btn</code>, and <code>#floating-ai-btn</code> remain hidden.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-02</strong></td><td>Starting Admin Access</td><td>Click <strong>🛡️ Open Admin Panel</strong> (<code>#start-admin-panel-btn</code>) on starting page.</td><td>Logs in as <code>MP-04 Grid Admin</code> (<code>role: 'admin'</code>), unlocks navbar, and routes directly to <code>#view-admin</code>.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-03</strong></td><td>Driver Signup</td><td>Switch to <code>Create Account</code>, enter name, email, EV model, Bhopal zone, submit.</td><td>Creates driver user, appends to <code>VoltStore.leaderboard</code>, unlocks all views, routes to <code>#view-home</code>.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-04</strong></td><td>Demo Driver Login</td><td>Click <strong>⚡ Quick Demo EV Driver Login</strong> (<code>#start-demo-driver-btn</code>).</td><td>Logs in <code>Siddharth Chourasia</code> (<code>185</code> Eco-Points), opens <code>#view-home</code>, updates header badge.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-05</strong></td><td>Logout Lock</td><td>Click <strong>Logout</strong> (<code>#logout-btn</code>) while on any inner view.</td><td>Clears <code>state.user</code>, hides main navbar &amp; floating AI button, returns to <code>#view-landing-auth</code>.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-06</strong></td><td>Map Lazy Init</td><td>Navigate to <strong>Map &amp; Book</strong> (<code>#view-stations</code>).</td><td><code>VoltMap.init()</code> initializes Leaflet inside visible <code>min-height: 580px</code> container and plots 20 pins.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-07</strong></td><td>Tile Fallback Chain</td><td>Block <code>cartocdn.com</code> or simulate slow/offline tiles (<code>&gt; 2.8s</code>).</td><td>Automatically switches to <code>tile.openstreetmap.org</code> with <code>.osm-dark-tiles</code>, then SVG Bhopal Cyber-Grid.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-08</strong></td><td>Map Mode Toggle</td><td>Click <strong>🛰 Grid View / 🗺 Street Map</strong> (<code>#toggle-map-mode-btn</code>).</td><td>Switches cleanly between Leaflet raster map and interactive Bhopal SVG vector map.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-09</strong></td><td>Station Search &amp; Filter</td><td>Type <code>"Kolar"</code> and filter <code>CCS2</code> + <code>available</code>.</td><td>Filters both sidebar cards and map markers to matching Kolar Road CCS2 stations.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-10</strong></td><td>Near Me / Sim GPS</td><td>Click <strong>📍 Near Me</strong> or <strong>🎯 Sim Bhopal GPS</strong>.</td><td>Drops cyan user pin, calculates Haversine <code>km</code> badges, sorts stations nearest-first, pans map.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-11</strong></td><td>Station Navigation</td><td>Click <strong>🧭 Navigate</strong> on any station card or popup.</td><td>Plots dashed cyan route polyline, shows <code>#route-hud</code> with <code>km</code> &amp; ETA, sets Google Maps URL.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-12</strong></td><td>Advance Slot Booking</td><td>Select future date, <code>18:00 - 19:00</code>, <code>CCS2</code>, <code>25 kWh</code> and submit.</td><td>Calculates <code>energyFee + ₹20 + 5% GST</code> and transitions cleanly to <code>#payment-modal</code>.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-13</strong></td><td>Booking Conflict Guard</td><td>Attempt duplicate advance booking for identical station, date, slot, and connector.</td><td>Blocks submission and displays warning toast preventing double-booking.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-14</strong></td><td>VoltPay UPI Validation</td><td>Enter invalid UPI ID without <code>@</code> and click Pay.</td><td>Rejects payment with validation toast (<code>Please enter a valid UPI ID</code>).</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-15</strong></td><td>Checkout &amp; Receipt</td><td>Enter <code>bhopal.ev@okicici</code>, optionally redeem 50 Eco-Points (<code>-₹25</code>), pay.</td><td>Generates <code>TXN_IN_...</code> &amp; <code>BK-...</code>, updates user kWh/sessions/Eco-Points, displays receipt.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-16</strong></td><td>Issue Reporting</td><td>Click <strong>⚠ Issue</strong>, select <code>Connector / Gun Damaged</code> (<code>Critical</code>), submit.</td><td>Creates <code>ISS-xxxx</code> ticket in <code>VoltStore.issues</code> and surfaces in Admin Reported Issues table.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-17</strong></td><td>Leaderboard Ranking</td><td>Complete a <code>30 kWh</code> booking and open <strong>Leaderboard</strong>.</td><td>Increases user's <code>kWh</code>, <code>sessions</code>, and <code>CO₂</code> (<code>0.82 kg/kWh</code>) and updates <code>#my-rank-banner</code>.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-18</strong></td><td>Cyber-Snake Controls</td><td>Launch Snake, steer with <code>WASD</code>/Arrows/D-pad, press <code>Space</code>.</td><td>Snake moves on <code>20×20</code> grid, pauses/resumes on <code>Space</code>, awards <code>+10</code> Eco-Points per 50 score.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-19</strong></td><td>VoltAI Live Query</td><td>Ask <code>"Which chargers are open in MP Nagar?"</code>.</td><td>Queries live <code>VoltStore.stations</code> matching MP Nagar and lists real-time status &amp; tariffs.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-20</strong></td><td>Admin Station Override</td><td>Switch a station from <code>Available</code> to <code>Maintenance</code> in Admin Panel.</td><td>Sets all connector <code>free</code> counts to <code>0</code>, updates hero counts, sidebar pill, and map marker color.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-21</strong></td><td>Admin Deploy Hub</td><td>Fill <strong>+ Add Bhopal Station</strong> modal and deploy.</td><td>Prepends new station to <code>VoltStore.stations</code>; immediately appears on Map &amp; Chatbot queries.</td><td>Verified by Code Inspection</td></tr>
+<tr><td><strong>TC-22</strong></td><td>Static DOM ID Integrity</td><td>PowerShell regex audit of all <code>getElementById('...')</code> calls vs <code>index.html</code>.</td><td>All static IDs matched (<code>header-admin-btn</code>, <code>logout-btn</code>, <code>snake-retry-btn</code> dynamically injected).</td><td><strong>Executed &amp; Passed</strong></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 8.2: Comprehensive System Test Case Matrix (<code>TC-01</code> to <code>TC-22</code>).</em></p>
+<h3>8.3 Defect Log &amp; Resolution Engineering Case Study</h3>
+<p>During iterative development and user testing, four concrete engineering defects were identified and resolved:</p>
+<ol>
+<li><strong>Defect 1 — Stray <code>&lt;button&gt;&lt;/button&gt;</code> inside <code>&lt;select id="auth-vehicle"&gt;</code> (<code>index.html</code>):</strong> Removed malformed tag inside vehicle dropdown options to ensure valid HTML5 DOM parsing.</li>
+<li><strong>Defect 2 — Leaflet <code>0×0</code> Blank Map on Tab Switch (<code>app.js</code>, <code>map.js</code>, <code>styles.css</code>):</strong> Initializing <code>L.map('bhopal-map')</code> during <code>DOMContentLoaded</code> while <code>#view-stations</code> was <code>display: none</code> caused Leaflet to compute zero dimensions. Fixed by deferring <code>VoltMap.init()</code> until <code>#view-stations</code> becomes <code>.active</code>, enforcing <code>min-height: 580px</code> on <code>.map-container-wrap</code> and <code>.map-canvas</code>, and calling <code>invalidateSize(true)</code> at <code>60 ms</code> and <code>300 ms</code>.</li>
+<li><strong>Defect 3 — Silent Tile Failure &amp; Popup Wipe (<code>map.js</code>):</strong> CartoDB tile stalls previously left a blank dark box, and <code>focusStation()</code> called <code>render()</code>, which cleared <code>markersLayer</code> right after <code>layer.openPopup()</code>. Fixed by adding a <code>2,800 ms</code> 3-tier tile fallback (<code>CartoDB</code> → <code>OpenStreetMap Dark</code> → <code>SVG Cyber-Grid</code>) plus a manual toggle button, and updating <code>focusStation()</code> to re-render only the sidebar (<code>renderSidebar</code>) without destroying Leaflet markers.</li>
+<li><strong>Defect 4 — Open-App Visibility Before Login (<code>index.html</code>, <code>app.js</code>):</strong> Refactored entry flow into an Authentication-First Starting Gate (<code>#view-landing-auth</code>) with <code>syncAuthVisibility()</code> and guarded <code>navigate()</code>, keeping inner views hidden until driver or admin login succeeds.</li>
+<li><strong>Defect 5 — CARTO <code>"API KEY REQUIRED"</code> Watermark Tiles (<code>map.js</code>, <code>styles.css</code>):</strong> Because <code>basemaps.cartocdn.com</code> began serving HTTP <code>200 OK</code> watermarked placeholder PNGs without firing <code>tileerror</code>, switched the primary layer to <strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) with tuned <code>.osm-dark-tiles</code> CSS dark filtering, secondary fallback to <strong>Esri World Gray Canvas</strong>, and tertiary offline fallback to the <strong>Bhopal Cyber-Grid SVG Map</strong>.</li>
+</ol>
+<hr />
+<h2>CHAPTER 9: SECURITY, LIMITATIONS &amp; FUTURE ENHANCEMENTS</h2>
+<h3>9.1 Current Security &amp; Persistence Boundaries</h3>
+<ul>
+<li><strong>HTML Injection Mitigation:</strong> User-submitted chatbot messages in <code>VoltChatbot.appendMessage()</code> escape <code>&amp;</code> and <code>&lt;</code> characters prior to rendering <code>&lt;strong&gt;</code> and <code>&lt;br/&gt;</code> tags.</li>
+<li><strong>Role-Based UI Gating:</strong> <code>VoltAdmin</code> verifies <code>state.user?.role === 'admin'</code> before exposing KPI dashboards, station mutators, or fault triage controls.</li>
+<li><strong>Prototype Security Boundary:</strong> Because VoltBhopal is a client-only zero-build prototype, credentials, session state, and payment transactions are simulated in browser memory and <code>localStorage</code> (<code>volt_bhopal_state_v1</code>) rather than verified against cryptographic backend JWTs or live payment webhooks.</li>
+</ul>
+<h3>9.2 Known Limitations</h3>
+<ul>
+<li><strong>Simulated Telemetry vs. Live Hardware:</strong> The <code>tickTelemetry()</code> loop simulates charger occupancy changes every 12 seconds rather than polling physical chargers over OCPP 1.6J/2.0.1.</li>
+<li><strong>Local-Only Multi-User State:</strong> Bookings and issue tickets persist per browser profile in <code>localStorage</code> rather than across a shared multi-user database.</li>
+<li><strong>Rule-Based AI Engine:</strong> <code>VoltChatbot</code> uses deterministic intent matching and live store lookups rather than an external generative LLM API.</li>
+<li><strong>Automated Browser Execution:</strong> While static DOM ID verification passed via PowerShell, live automated browser verification against <code>http://localhost:8765/</code> was not completed because origin permission was declined during the verification prompt.</li>
+</ul>
+<h3>9.3 Future Roadmap</h3>
+<ol>
+<li><strong>OCPP 1.6J / 2.0.1 Backend Integration:</strong> Connect <code>VoltStore</code> to a Node.js or FastAPI WebSocket gateway communicating directly with physical Bhopal chargers (<code>StatusNotification</code>, <code>RemoteStartTransaction</code>, <code>MeterValues</code>).</li>
+<li><strong>PostgreSQL + PostGIS Spatial Persistence:</strong> Migrate station, booking, and fault tables to a relational spatial database supporting radius queries (<code>ST_DWithin</code>) and ACID transaction slot locking.</li>
+<li><strong>Live Razorpay / Cashfree UPI Integration:</strong> Replace simulated <code>TXN_IN_...</code> generation with server-verified UPI Intent and webhook signature verification.</li>
+<li><strong>Inter-City Route Elevation &amp; Range Planner:</strong> Extend <code>VoltMap</code> to plot multi-stop EV charging itineraries along the Bhopal–Indore, Bhopal–Ujjain, and Bhopal–Jabalpur highway corridors factoring in vehicle battery capacity and elevation.</li>
+<li><strong>Progressive Web App (PWA) &amp; Service Worker:</strong> Cache static assets and the Bhopal station directory offline for uninterrupted highway access in low-connectivity zones.</li>
+</ol>
+<hr />
+<h2>CHAPTER 10: PROGRAM OUTCOMES (PO), PROGRAM SPECIFIC OUTCOMES (PSO) &amp; CO–PO–PSO MAPPING</h2>
+<h3>10.1 Project Course Outcomes (COs)</h3>
+<ul>
+<li><strong>CO1:</strong> Analyze urban EV charging fragmentation in Bhopal (<code>MP-04</code>), Indian connector standards (<code>CCS2</code>, <code>Type 2</code>, <code>CHAdeMO</code>, <code>Bharat DC-001</code>, <code>Ather Grid</code>), and EV tariff/taxation rules (<code>5% GST</code>, PM E-DRIVE, MP EV policy).</li>
+<li><strong>CO2:</strong> Design a zero-build modular Single-Page Application architecture using reactive state (<code>VoltStore</code>), role-based access (<code>#view-landing-auth</code> + <code>VoltAdmin</code>), and normalized client-side data schemas (<code>volt_bhopal_state_v1</code>).</li>
+<li><strong>CO3:</strong> Implement geospatial discovery, Haversine <code>Near Me</code> GPS sorting, 3-tier resilient mapping (<code>OpenStreetMap → Esri → Bhopal SVG Cyber-Grid</code>), conflict-checked slot booking, VoltPay India checkout, Cyber-Snake Canvas arcade, and VoltAI intent matching.</li>
+<li><strong>CO4:</strong> Validate system reliability through static DOM audits, fault-handling workflows (<code>Report Issue</code> → Admin triage), and defect resolution (lazy Leaflet initialization, tile-failure fallback, popup preservation).</li>
+</ul>
+<h3>10.2 Program Outcomes (PO1–PO12) Mapping &amp; Justification</h3>
+<table><thead><tr>
+<th>PO</th><th>Program Outcome Title</th><th>Level</th><th>How VoltBhopal Achieves This Outcome</th></tr></thead><tbody>
+<tr><td><strong>PO1</strong></td><td><strong>Engineering Knowledge</strong></td><td><strong>3</strong></td><td>Applies spherical trigonometry (Haversine formula in <code>calcDistanceKm</code>), data structures, state machines, 2D Canvas rendering, and web protocols (<code>HttpListener</code>, <code>localStorage</code>, DOM APIs).</td></tr>
+<tr><td><strong>PO2</strong></td><td><strong>Problem Analysis</strong></td><td><strong>3</strong></td><td>Identifies multi-CPO fragmentation, queue uncertainty, tile-provider API-key failures (CARTO watermark diagnosis), and hidden-DOM <code>0×0</code> Leaflet rendering bugs, formulating structured technical solutions.</td></tr>
+<tr><td><strong>PO3</strong></td><td><strong>Design / Development of Solutions</strong></td><td><strong>3</strong></td><td>Designs an end-to-end 11-file (<code>5,174</code>-line) modular SPA featuring an auth gate, advance slot conflict checker, 4-rail Indian payment simulation, Admin Control Center, and OCPP 2.0.1 scaling roadmap.</td></tr>
+<tr><td><strong>PO4</strong></td><td><strong>Conduct Investigations of Complex Problems</strong></td><td><strong>2</strong></td><td>Evaluates real Bhopal EV infrastructure across 20 locations, diagnoses third-party map tile degradation (<code>200 OK</code> watermarked tiles), and designs a 3-tier automated fallback pipeline.</td></tr>
+<tr><td><strong>PO5</strong></td><td><strong>Modern Tool Usage</strong></td><td><strong>3</strong></td><td>Integrates <strong>Leaflet 1.9.4</strong>, <strong>OpenStreetMap / Esri REST tiles</strong>, <strong>HTML5 2D Canvas</strong>, <strong>Browser Geolocation API</strong>, <strong>PowerShell <code>HttpListener</code></strong>, and headless Edge A4 PDF generation.</td></tr>
+<tr><td><strong>PO6</strong></td><td><strong>The Engineer and Society</strong></td><td><strong>3</strong></td><td>Directly addresses urban commuter range anxiety in Bhopal (<code>MP-04</code>), incorporates accessibility (touch D-pad, responsive breakpoints), and informs users on public EV policies and RTO benefits.</td></tr>
+<tr><td><strong>PO7</strong></td><td><strong>Environment and Sustainability</strong></td><td><strong>3</strong></td><td>Promotes clean electric mobility by simplifying EV charging access and quantifying environmental impact via the <strong>Leaderboard</strong> (<code>0.82 kg CO₂</code> saved per <code>kWh</code> charged) and Eco-Points incentives.</td></tr>
+<tr><td><strong>PO8</strong></td><td><strong>Ethics</strong></td><td><strong>2</strong></td><td>Implements transparent pricing (<code>5%</code> GST &amp; reservation fee breakdown), role-separated admin controls, HTML escaping in <code>VoltChatbot</code>, and honest documentation distinguishing simulated components from live gateways.</td></tr>
+<tr><td><strong>PO9</strong></td><td><strong>Individual and Team Work</strong></td><td><strong>2</strong></td><td>Built with decoupled IIFE modules (<code>VoltApp</code>, <code>VoltMap</code>, <code>VoltBooking</code>, <code>VoltSnake</code>, <code>VoltChatbot</code>, <code>VoltAdmin</code>, <code>VoltStore</code>) enabling clean parallel module ownership and integration.</td></tr>
+<tr><td><strong>PO10</strong></td><td><strong>Communication</strong></td><td><strong>3</strong></td><td>Documented via an extensive engineering project report (Markdown, HTML, PDF) containing architecture diagrams, ER schemas, 20-station directory, and a 22-case test matrix.</td></tr>
+<tr><td><strong>PO11</strong></td><td><strong>Project Management and Finance</strong></td><td><strong>2</strong></td><td>Models realistic Indian EV unit economics (<code>₹12–₹19/kWh</code>, ₹20 advance fee, ₹25 Eco-Point discounts, Admin revenue KPIs) and achieves zero infrastructure cost via open-source/local tooling.</td></tr>
+<tr><td><strong>PO12</strong></td><td><strong>Life-Long Learning</strong></td><td><strong>3</strong></td><td>Adapts to evolving web/mapping ecosystems (replacing newly gated CARTO tiles with CSS-dark-filtered OSM + Esri + SVG vector fallback) and establishes a growth path toward PostGIS, Razorpay, and OCPP 2.0.1.</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 10.1: Program Outcomes (<code>PO1</code>–<code>PO12</code>) Mapping &amp; Justification.</em></p>
+<h3>10.3 Program Specific Outcomes (PSO1–PSO3)</h3>
+<table><thead><tr>
+<th>PSO</th><th>Program Specific Outcome Statement</th><th>Level</th><th>Alignment in VoltBhopal</th></tr></thead><tbody>
+<tr><td><strong>PSO1</strong></td><td><strong>Full-Stack Web &amp; Geospatial Application Engineering:</strong> Design and build responsive, modular, fault-tolerant web applications using modern frontend technologies and location-based services.</td><td><strong>3</strong></td><td>Implemented zero-build SPA (<code>HTML5</code>, <code>CSS3</code>, <code>ES6+</code>), reactive <code>VoltStore</code>, Haversine GPS sorting, and 3-tier resilient Leaflet/SVG mapping across 20 Bhopal stations.</td></tr>
+<tr><td><strong>PSO2</strong></td><td><strong>Data Modeling, FinTech Workflows &amp; Domain Automation:</strong> Structure entity schemas, enforce transactional integrity, and build domain-specific decision and analytics systems.</td><td><strong>3</strong></td><td>Built slot-collision prevention, 5% GST payment gateway simulation (<code>VoltPay</code>), closed-loop Admin issue triage, dynamic CO₂ leaderboard, and India/MP EV AI intent engine (<code>VoltAI</code>).</td></tr>
+<tr><td><strong>PSO3</strong></td><td><strong>Quality Assurance, Deployment &amp; Emerging Mobility Tech:</strong> Test, debug, document, and prepare software systems for scalable real-world deployment.</td><td><strong>3</strong></td><td>Executed static DOM integrity checks, resolved hidden-container &amp; tile-fallback defects, deployed via <code>start-server.ps1</code>, and architected a cloud/OCPP 2.0.1 production upgrade path.</td></tr>
+</tbody></table>
+<p class='caption'><em>Table 10.2: Program Specific Outcomes (<code>PSO1</code>–<code>PSO3</code>) Alignment.</em></p>
+<h3>10.4 CO–PO–PSO Correlation Matrix</h3>
+<p><em>(Correlation Levels: <strong>3</strong> = High, <strong>2</strong> = Moderate, <strong>1</strong> = Low)</em></p>
+<table><thead><tr>
+<th>CO \ PO-PSO</th><th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th><th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th><th>PO12</th><th>PSO1</th><th>PSO2</th><th>PSO3</th></tr></thead><tbody>
+<tr><td><strong>CO1 (Domain &amp; Policy Analysis)</strong></td><td>3</td><td>3</td><td>1</td><td>2</td><td>1</td><td>3</td><td>3</td><td>2</td><td>1</td><td>2</td><td>2</td><td>2</td><td>1</td><td>3</td><td>1</td></tr>
+<tr><td><strong>CO2 (Architecture &amp; Data Modeling)</strong></td><td>3</td><td>2</td><td>3</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>2</td></tr>
+<tr><td><strong>CO3 (Core Modules Implementation)</strong></td><td>3</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td></tr>
+<tr><td><strong>CO4 (Testing, Debugging &amp; Docs)</strong></td><td>2</td><td>3</td><td>2</td><td>3</td><td>3</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>1</td><td>3</td><td>2</td><td>2</td><td>3</td></tr>
+<tr><td><strong>Average Mapping</strong></td><td><strong>2.75</strong></td><td><strong>2.75</strong></td><td><strong>2.25</strong></td><td><strong>2.00</strong></td><td><strong>2.25</strong></td><td><strong>2.00</strong></td><td><strong>2.00</strong></td><td><strong>2.00</strong></td><td><strong>1.75</strong></td><td><strong>2.25</strong></td><td><strong>1.75</strong></td><td><strong>2.50</strong></td><td><strong>2.25</strong></td><td><strong>2.75</strong></td><td><strong>2.00</strong></td></tr>
+</tbody></table>
+<p class='caption'><em>Table 10.3: CO–PO–PSO Correlation Matrix.</em></p>
+<hr />
+<h2>CHAPTER 11: CONCLUSION &amp; REFERENCES</h2>
+<h3>11.1 Conclusion</h3>
+<p><strong>VoltBhopal</strong> demonstrates how thoughtful full-stack web engineering can unify fragmented urban EV charging infrastructure into a cohesive, intuitive, and resilient platform tailored specifically for <strong>Bhopal (MP-04)</strong> and Indian EV standards. By combining an authentication-gated starting portal with direct Admin access, 20 realistic Bhopal charging hubs, a 3-tier resilient mapping engine, Haversine Near-Me sorting, conflict-free advance slot reservations, an Indian 5% GST payment workflow, closed-loop fault reporting, community CO₂ leaderboards, a Cyber-Snake arcade, and a localized EV AI assistant inside <strong>5,174 lines of zero-build code</strong>, the project provides both an immediately usable prototype and a clear architectural blueprint for production smart-city deployment.</p>
+<h3>11.2 Technical References</h3>
+<ol>
+<li>Leaflet — An Open-Source JavaScript Library for Interactive Maps (v1.9.4): https://leafletjs.com/</li>
+<li>OpenStreetMap &amp; CARTO Basemap Attribution Guidelines: https://www.openstreetmap.org/copyright</li>
+<li>Ministry of Heavy Industries, Government of India — PM E-DRIVE Scheme &amp; EV Infrastructure Guidelines.</li>
+<li>Bureau of Indian Standards (BIS) — IS 17017 / CCS2, Type 2, Bharat DC-001 &amp; LECCS EV Charging Standards.</li>
+<li>W3C Geolocation API, HTML5 Canvas 2D Context, and Web Storage (<code>localStorage</code>) Specifications.</li>
+<li>Microsoft .NET <code>System.Net.HttpListener</code> Documentation for Local PowerShell Static Serving.</li>
+</ol>
+<hr />
+<h2>APPENDIX A: CORE SOURCE CODE &amp; CONFIGURATION REFERENCE</h2>
+<h3>A.1 Haversine Distance &amp; 3-Tier Map Fallback (<code>js/map.js</code>)</h3>
+<pre>
+function calcDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+</pre>
+<h3>A.2 Slot Conflict Check &amp; 5% Indian EV GST Calculation (<code>js/booking.js</code>)</h3>
+<pre>
+if (bookingMode === 'advance') {
+  const conflict = state.bookings.find(
+    (b) =&gt;
+      b.stationId === st.id &amp;&amp;
+      b.date === date &amp;&amp;
+      b.slot === slot &amp;&amp;
+      b.connector === connector &amp;&amp;
+      b.status !== 'Cancelled'
+  );
+  if (conflict) {
+    window.VoltApp.toast('⚠ That time slot &amp; connector is already booked!');
+    return;
+  }
+}
+const energyFee = kwh * st.pricePerKwh;
+const slotFee = bookingMode === 'advance' ? 20 : 0;
+const gst = Math.round((energyFee + slotFee) * 0.05);
+const total = energyFee + slotFee + gst;
+</pre>
+<h3>A.3 Zero-Dependency PowerShell Static Server (<code>start-server.ps1</code>)</h3>
+<pre>
+$port = 8765
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add("http://localhost:$port/")
+$listener.Start()
+</pre>
+</body></html>
